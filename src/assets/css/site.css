@@ -488,7 +488,7 @@ a.carte:hover .carte-ico { background: var(--mauve-fonce); color: #fff; transfor
 
 /* ---------- Bloc « c'est qui » avec photo ---------- */
 .photo-bureau { margin: 0; position: relative; }
-.photo-bureau img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; background: linear-gradient(160deg, var(--lilas-2), var(--lilas)); box-shadow: var(--ombre-haute); }
+.photo-bureau img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; background: linear-gradient(160deg, var(--lilas-2), var(--lilas)); box-shadow: var(--ombre-haute); }
 .photo-bureau::before { content: ""; position: absolute; inset: 18px -14px -14px 18px; border-radius: 28px; background: var(--lilas-pale); z-index: -1; }
 [dir="rtl"] .photo-bureau::before { inset: 18px 18px -14px -14px; }
 .horaires-mini { margin: 1.2rem 0; }
@@ -570,3 +570,15 @@ a.carte:hover .carte-ico { background: var(--mauve-fonce); color: #fff; transfor
   .js .reveler, .js .reveler-groupe > * { opacity: 1; transform: none; }
   .hero-photo img { transform: none !important; }
 }
+
+/* En-têtes de page avec photo (Nos services, Qui sommes-nous, Contact) */
+.tete-photo { display: none; margin: 0; }
+@media (min-width: 960px) {
+  .tete-grille { display: grid; grid-template-columns: 1.4fr .9fr; gap: 3rem; align-items: center; }
+  .tete-photo { display: block; position: relative; animation: entree .9s .15s var(--douceur) both; }
+  .tete-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px 28px 28px 120px; box-shadow: var(--ombre-haute); }
+  [dir="rtl"] .tete-photo img { border-radius: 28px 28px 120px 28px; }
+  .tete-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, transparent 50%, rgb(82 58 133 / .25)); border-radius: 28px 28px 28px 120px; }
+}
+.pied-titre { font-family: var(--police); font-weight: 600; font-size: .9rem; }
+@media (max-width: 959px) { .hero-photo { aspect-ratio: 4 / 3.4; } .hero-visuel { max-width: 380px; } }

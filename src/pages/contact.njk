@@ -10,7 +10,7 @@ eleventyComputed:
 {%- set t = T[L.code] -%}
 {%- set lien = "/" + L.code + "/" -%}
 {%- set la = config.asbl.latitude -%}{%- set lo = config.asbl.longitude -%}
-<div class="tete-page"><div class="conteneur"><h1>{{ t.contact.titre }}</h1><p>{{ t.contact.intro }}</p></div></div>
+<div class="tete-page avec-photo"><div class="conteneur tete-grille"><div><h1>{{ t.contact.titre }}</h1><p>{{ t.contact.intro }}</p></div><figure class="tete-photo" aria-hidden="true"><img src="/assets/img/photos/unsplash-bruxelles.webp" alt="" width="1400" height="933"></figure></div></div>
 <section id="venir">
   <div class="conteneur deux-col">
     <div>

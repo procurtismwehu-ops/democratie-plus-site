@@ -9,13 +9,16 @@ eleventyComputed:
 ---
 {%- set t = T[L.code] -%}
 {%- set lien = "/" + L.code + "/" -%}
-<div class="tete-page">
-  <div class="conteneur">
+<div class="tete-page avec-photo">
+  <div class="conteneur tete-grille">
+    <div>
     <h1>{{ t.services.titre }}</h1>
     <p>{{ t.services.intro }}</p>
     <ul class="sommaire">
       {%- for code, d in t.demarches %}<li><a href="#{{ code }}">{{ d.titre }}</a></li>{% endfor %}
     </ul>
+    </div>
+    <figure class="tete-photo" aria-hidden="true"><img src="/assets/img/photos/home-section-2.webp" alt="" width="1400" height="933"></figure>
   </div>
 </div>
 <section class="section-services">
