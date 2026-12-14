@@ -103,7 +103,7 @@ function afficherApercu(ligne, carte, fichier) {
   const url = image ? URL.createObjectURL(fichier) : null;
   ligne.innerHTML = `
     ${image ? `<img src="${url}" alt="">` : `<span class="vignette-pdf">${ico(fichier.type === "application/pdf" ? "fichier" : "photo")}</span>`}
-    <div><div class="apercu-nom">${esc(fichier.name)}</div><div class="apercu-etat">${(fichier.size / 1024 / 1024).toFixed(1)} Mo</div></div>
+    <div><div class="apercu-nom">${esc(fichier.name)}</div><div class="apercu-etat">${fichier.size < 1048576 ? Math.max(1, Math.round(fichier.size / 1024)) + " Ko" : (fichier.size / 1048576).toFixed(1) + " Mo"}</div></div>
     <div class="apercu-actions">
       <button type="button" class="btn btn-vert" data-envoyer>${ico("envoi")}<span>${esc(T.envoyer)}</span></button>
       <button type="button" class="btn btn-doux" data-annuler>${ico("croix")}<span>${esc(T.ne_pas_envoyer)}</span></button>

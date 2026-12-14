@@ -231,12 +231,12 @@ function confirmation({ numero, jeton, expire_le, urgent }) {
       <p>${esc(T.conf_depot_texte)}</p>
       <a class="btn btn-vert btn-large" href="${esc(lienDepot)}">${ico("envoi")}${esc(T.conf_depot)}</a>
       <p class="rappel">${ico("info")}<span>${esc(T.conf_garder)}</span></p>
+      <p class="rappel" style="margin-top:.8rem;margin-bottom:.4rem">${esc(remplir(T.conf_lien_note, { jours }))}</p>
       <div class="lien-perso">
         <code>${esc(lienDepot)}</code>
         <button type="button" class="btn btn-doux" data-copier>${ico("copier")}<span>${esc(T.conf_copier)}</span></button>
         ${navigator.share ? `<button type="button" class="btn btn-doux" data-partager>${ico("partager")}<span>${esc(T.conf_partager)}</span></button>` : ""}
       </div>
-      <p class="rappel" style="margin-top:.8rem">${esc(remplir(T.conf_lien_note, { jours }))}</p>
     </div>
     <p class="rappel" style="justify-content:center;margin-top:1.2rem">${ico("telephone")}<span>${esc(T.conf_annuler)} <a href="tel:${a.telephones[0].lien}" dir="ltr">${esc(a.telephones[0].affiche)}</a></span></p>`;
   montrer("fin");
