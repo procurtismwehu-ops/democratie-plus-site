@@ -19,7 +19,7 @@ eleventyComputed:
     <h1>{{ d.sans_lien_titre }}</h1>
     <p>{{ d.sans_lien_texte }}</p>
     <p>{{ d.sans_lien_rdv }}</p>
-    <p><a class="btn btn-vert btn-large" href="/{{ L.code }}/rendez-vous/"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg>{{ t.nav.rdv }}</a></p>
+    <p><a class="btn btn-principal btn-large" href="/{{ L.code }}/rendez-vous/"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg>{{ t.nav.rdv }}</a></p>
     {%- if config.mode_demo %}
     <div class="encadre" style="text-align:start;background:var(--demo)">
       <h2 style="font-size:1.1rem">{{ d.demo_titre }}</h2>
@@ -60,12 +60,12 @@ eleventyComputed:
       <p class="compteur" data-compteur aria-live="polite"></p>
       <p class="rappel"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>{{ d.trompe }}</span></p>
       <p class="note-indicative"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>{{ t.commun.liste_indicative }}</p>
-      <button type="button" class="btn btn-vert btn-large" data-terminer><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>{{ d.fin_bouton }}</button>
+      <button type="button" class="btn btn-principal btn-large" data-terminer><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>{{ d.fin_bouton }}</button>
     </div>
   </div>
 
   <div class="ecran message-etat" data-etat="merci" tabindex="-1" hidden>
-    <span class="gros-ok" style="display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--vert-fonce);color:#fff"><svg class="ico" aria-hidden="true" style="width:40px;height:40px;stroke-width:3"><use href="#i-ok"/></svg></span>
+    <span class="gros-ok" style="display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--mauve-fonce);color:#fff"><svg class="ico" aria-hidden="true" style="width:40px;height:40px;stroke-width:3"><use href="#i-ok"/></svg></span>
     <h1>{{ d.merci_titre }}</h1>
     <p>{{ d.merci_texte }}</p>
     <p><button type="button" class="btn btn-contour" data-rajouter>{{ d.merci_ajouter }}</button></p>

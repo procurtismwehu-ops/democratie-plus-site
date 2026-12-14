@@ -73,6 +73,16 @@ accueil:
   promesse2_texte: "Notre équipe parle plusieurs langues."
   promesse3_titre: "Confidentiel"
   promesse3_texte: "Vos informations restent entre vous et l'équipe."
+  hero_lieu: "Saint-Josse-ten-Noode, Bruxelles"
+  hero_badge: "Gratuit et confidentiel"
+  chiffre1: "ans d'accompagnement"
+  chiffre2: "gratuit, sans exception"
+  chiffre3: "langues sur ce site"
+  chiffre4: "jours d'accueil par semaine"
+  partenaires_titre: "Ils nous soutiennent"
+  partenaires_texte: "Notre action est possible grâce au soutien de nos partenaires publics."
+  photo_alt: "Des mains qui se rejoignent"
+  bureau_alt: "Le bureau de l'asbl à Saint-Josse"
 
 demarches:
   nationalite:
@@ -110,6 +120,8 @@ services:
   bouton: "Prendre rendez-vous pour cette démarche"
   aussi_titre: "Nous proposons aussi"
   aussi_texte: "Des ateliers d'information, des formations citoyennes et un soutien psychosocial."
+  en_savoir_plus: "En savoir plus"
+  moins: "Réduire"
 
 rdv:
   titre: "Prendre rendez-vous"

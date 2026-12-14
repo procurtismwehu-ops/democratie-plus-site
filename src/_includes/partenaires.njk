@@ -1,0 +1,16 @@
+{#- Logos des partenaires (liste dans contenu/config.yaml, rubrique « partenaires ») -#}
+{%- if config.partenaires and config.partenaires.length %}
+<section class="partenaires">
+  <div class="conteneur">
+    <div class="partenaires-tete reveler">
+      <h2>{{ t.accueil.partenaires_titre }}</h2>
+      <p>{{ t.accueil.partenaires_texte }}</p>
+    </div>
+    <ul class="logos reveler-groupe">
+      {%- for p in config.partenaires %}
+      <li>{% if p.url %}<a href="{{ p.url }}" rel="noopener" target="_blank">{% endif %}<img src="/assets/img/partenaires/{{ p.logo }}" alt="{{ p.nom }}" loading="lazy">{% if p.url %}</a>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

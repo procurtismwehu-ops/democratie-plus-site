@@ -67,6 +67,16 @@ accueil:
   promesse2_texte: "فريقنا يتكلم عدة لغات."
   promesse3_titre: "سرّي"
   promesse3_texte: "معلوماتك تبقى بينك وبين الفريق."
+  hero_lieu: "سان جوس تن نود، بروكسل"
+  hero_badge: "مجاني وسري"
+  chiffre1: "سنة من المرافقة"
+  chiffre2: "مجاني، دون استثناء"
+  chiffre3: "لغات على هذا الموقع"
+  chiffre4: "أيام استقبال في الأسبوع"
+  partenaires_titre: "يدعموننا"
+  partenaires_texte: "عملنا ممكن بفضل دعم شركائنا العموميين."
+  photo_alt: "أيادٍ متشابكة"
+  bureau_alt: "مكتب الجمعية في سان جوس"
 
 demarches:
   nationalite:
@@ -104,6 +114,8 @@ services:
   bouton: "حجز موعد لهذا الإجراء"
   aussi_titre: "نقدّم أيضًا"
   aussi_texte: "ورشات إعلامية، وتكوينات في المواطنة، ودعمًا نفسيًا واجتماعيًا."
+  en_savoir_plus: "اعرف المزيد"
+  moins: "إخفاء"
 
 rdv:
   titre: "حجز موعد"

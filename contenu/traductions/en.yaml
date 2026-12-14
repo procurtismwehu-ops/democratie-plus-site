@@ -66,6 +66,16 @@ accueil:
   promesse2_texte: "Our team speaks several languages."
   promesse3_titre: "Confidential"
   promesse3_texte: "Your information stays between you and the team."
+  hero_lieu: "Saint-Josse-ten-Noode, Brussels"
+  hero_badge: "Free and confidential"
+  chiffre1: "years of support"
+  chiffre2: "free, no exceptions"
+  chiffre3: "languages on this site"
+  chiffre4: "days a week, open to all"
+  partenaires_titre: "They support us"
+  partenaires_texte: "Our work is made possible by the support of our public partners."
+  photo_alt: "Hands joining together"
+  bureau_alt: "The association's office in Saint-Josse"
 
 demarches:
   nationalite:
@@ -103,6 +113,8 @@ services:
   bouton: "Book an appointment for this"
   aussi_titre: "We also offer"
   aussi_texte: "Information workshops, citizenship training and psychosocial support."
+  en_savoir_plus: "Learn more"
+  moins: "Show less"
 
 rdv:
   titre: "Book an appointment"

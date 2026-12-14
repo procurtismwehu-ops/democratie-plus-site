@@ -28,6 +28,14 @@ supabase:
   url: "https://fpqxgrbodhxnohqepfer.supabase.co"
   cle_publique: "sb_publishable_EJ6Trz33KNOCQuBxu6FmFg_qM6BaRWD"
 
+# --- Partenaires (logos affichés sur l'accueil et « Qui sommes-nous ? ») ---
+# logo : nom du fichier dans src/assets/img/partenaires/
+# url : laisser "" s'il n'y a pas de lien.
+partenaires:
+  - { nom: "Actiris", logo: "actiris.jpeg", url: "https://www.actiris.brussels/" }
+  - { nom: "Commission communautaire française (COCOF)", logo: "cocof.jpeg", url: "https://www.ccf.brussels/" }
+  - { nom: "Commune de Saint-Josse-ten-Noode", logo: "saint-josse.jpeg", url: "https://www.sjtn.brussels/" }
+
 # --- Coordonnées de l'asbl ---------------------------------------------
 asbl:
   nom: "Démocratie Plus"

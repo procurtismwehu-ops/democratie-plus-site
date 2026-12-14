@@ -11,8 +11,11 @@
 <meta name="description" content="{{ t.meta.description }}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="/assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={{ config.construit_le | truncate(16, true, '') }}">
 {%- for autre in config.langues %}
 <link rel="alternate" hreflang="{{ autre.code }}" href="/{{ autre.code }}/{{ slug }}">
@@ -45,7 +48,7 @@
         <span class="nom-langue" lang="{{ L.code }}">{{ L.nom }}</span>
         <span class="sr">, {{ t.nav.choisir_langue }}</span>
       </button>
-      <a class="btn btn-vert btn-rdv-entete" href="{{ lien }}rendez-vous/">{{ t.nav.rdv }}</a>
+      <a class="btn btn-principal btn-rdv-entete" href="{{ lien }}rendez-vous/">{{ t.nav.rdv }}</a>
       <button class="btn-menu" type="button" aria-controls="panneau-menu" aria-expanded="false" data-ouvre="panneau-menu">
         <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr">{{ t.nav.menu }}</span>
       </button>
