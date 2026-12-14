@@ -1,0 +1,52 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/contact/"
+layout: base.njk
+page_id: contact
+slug: "contact/"
+eleventyComputed:
+  titre: "{{ T[L.code].contact.titre }}"
+---
+{%- set t = T[L.code] -%}
+{%- set lien = "/" + L.code + "/" -%}
+{%- set la = config.asbl.latitude -%}{%- set lo = config.asbl.longitude -%}
+<div class="tete-page"><div class="conteneur"><h1>{{ t.contact.titre }}</h1><p>{{ t.contact.intro }}</p></div></div>
+<section id="venir">
+  <div class="conteneur deux-col">
+    <div>
+      <h2>{{ t.contact.horaires_titre }}</h2>
+      <div class="horaires">
+        <div class="horaire"><svg class="ico" aria-hidden="true"><use href="#i-porte"/></svg><div><strong>{{ t.commun.sans_rdv }}</strong><span class="heure">{{ t.commun.de_a | remplir({debut: config.horaires.sans_rendez_vous.debut | heure(L.code), fin: config.horaires.sans_rendez_vous.fin | heure(L.code)}) }}</span>{{ t.commun.lun_ven }}. {{ t.commun.sans_rdv_texte }}</div></div>
+        <div class="horaire rdv"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg><div><strong>{{ t.commun.sur_rdv }}</strong><span class="heure">{{ t.commun.de_a | remplir({debut: config.horaires.sur_rendez_vous.debut | heure(L.code), fin: config.horaires.sur_rendez_vous.fin | heure(L.code)}) }}</span>{{ t.commun.lun_ven }}. {{ t.commun.sur_rdv_texte }}<p style="margin:.7rem 0 0"><a class="btn btn-vert" href="{{ lien }}rendez-vous/">{{ t.nav.rdv }}</a></p></div></div>
+      </div>
+      <h2 style="margin-top:2rem">{{ t.contact.joindre_titre }}</h2>
+      <div class="joindre">
+        {%- for tel in config.asbl.telephones %}<a href="tel:{{ tel.lien }}"><svg class="ico" aria-hidden="true"><use href="#i-telephone"/></svg><span dir="ltr">{{ tel.affiche }}</span></a>{% endfor %}
+        <a href="mailto:{{ config.asbl.email }}"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>{{ config.asbl.email }}</span></a>
+      </div>
+    </div>
+    <div>
+      <h2>{{ t.contact.adresse_titre }}</h2>
+      <p><strong><bdi>{{ config.asbl.adresse_ligne1 }}</bdi></strong><br><bdi>{{ config.asbl.adresse_ligne2 }}</bdi>, {{ config.asbl.ville }}</p>
+      <div class="carte-osm" data-carte="https://www.openstreetmap.org/export/embed.html?bbox={{ lo - 0.006 }}%2C{{ la - 0.0032 }}%2C{{ lo + 0.006 }}%2C{{ la + 0.0032 }}&amp;layer=mapnik&amp;marker={{ la }}%2C{{ lo }}">
+        <svg class="fond-plan" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e9e2"/><g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 190 L410 120"/><path d="M120 -10 L170 310"/><path d="M260 -10 L300 310"/><path d="M-10 60 L180 40 L410 70"/></g><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 250 L410 230"/><path d="M40 -10 L60 310"/><path d="M350 -10 L360 310"/></g><circle cx="215" cy="150" r="34" fill="#76b82a" opacity=".25"/><path d="M215 166s-16-14-16-26a16 16 0 0 1 32 0c0 12-16 26-16 26z" fill="#141414"/><circle cx="215" cy="139" r="6" fill="#fff"/></svg>
+        <div><button type="button" class="btn btn-noir"><svg class="ico" aria-hidden="true"><use href="#i-lieu"/></svg>{{ t.contact.carte_bouton }}</button><small>{{ t.contact.carte_note }}</small></div>
+      </div>
+      <p style="margin-top:.8rem"><a class="btn btn-contour btn-large" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ la }},{{ lo }}" rel="noopener" target="_blank"><svg class="ico" aria-hidden="true"><use href="#i-itineraire"/></svg>{{ t.commun.itineraire }}</a></p>
+      <h2 style="margin-top:2rem">{{ t.contact.transports_titre }}</h2>
+      <ul class="transports">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-metro"/></svg><span><strong>{{ t.contact.metro_titre }}</strong><br>{{ t.contact.metro }}</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-bus"/></svg><span><strong>{{ t.contact.bus_titre }}</strong><br>{{ t.contact.bus }}</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-voiture"/></svg><span><strong>{{ t.contact.parking_titre }}</strong><br>{{ t.contact.parking }}</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="fond-doux" id="faq">
+  <div class="etroit">
+    <h2>{{ t.contact.faq_titre }}</h2>
+    {%- for i in [1, 2, 3, 4, 5, 6, 7, 8] %}
+    <details class="faq"><summary>{{ t.contact["faq" + i + "_q"] }}</summary><p>{{ t.contact["faq" + i + "_r"] }}</p></details>
+    {%- endfor %}
+  </div>
+</section>

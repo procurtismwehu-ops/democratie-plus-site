@@ -1,0 +1,31 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/evenements/"
+layout: base.njk
+page_id: evenements
+slug: "evenements/"
+eleventyComputed:
+  titre: "{{ T[L.code].evenements.titre }}"
+---
+{%- set t = T[L.code] -%}
+<div class="tete-page"><div class="conteneur"><h1>{{ t.evenements.titre }}</h1><p>{{ t.evenements.intro }}</p></div></div>
+<section>
+  <div class="etroit">
+    <h2>{{ t.evenements.prochains_titre }}</h2>
+    {#- Pour ajouter un évènement : voir README, section « Évènements » (contenu/evenements.yaml) #}
+    {%- if evenements.length %}
+    <ul class="cartes">
+      {%- for e in evenements %}<li class="carte"><span class="carte-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg></span><span><h3>{{ e.titre[L.code] or e.titre.fr }}</h3><p><strong>{{ e.date }}</strong> · {{ e.lieu }}</p><p>{{ e.description[L.code] or e.description.fr }}</p></span></li>{% endfor %}
+    </ul>
+    {%- else %}
+    <div class="vide"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg><strong>{{ t.evenements.vide_titre }}</strong><span>{{ t.evenements.vide_texte }}</span></div>
+    {%- endif %}
+    <h2 style="margin-top:2.5rem">{{ t.evenements.types_titre }}</h2>
+    <ul class="axes">
+      {%- set icos = ["micro", "atelier", "groupe", "livre"] %}
+      {%- for i in [1, 2, 3, 4] %}
+      <li class="carte"><span class="carte-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ icos[i - 1] }}"/></svg></span><span><h3>{{ t.evenements["type" + i + "_titre"] }}</h3><p>{{ t.evenements["type" + i + "_texte"] }}</p></span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

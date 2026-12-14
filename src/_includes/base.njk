@@ -1,0 +1,135 @@
+{%- set t = T[L.code] -%}
+{%- set lien = "/" + L.code + "/" -%}
+{%- set tel1 = config.asbl.telephones[0] -%}
+{%- set itineraire = "https://www.google.com/maps/dir/?api=1&destination=" + config.asbl.latitude + "," + config.asbl.longitude -%}
+<!doctype html>
+<html lang="{{ L.code }}" dir="{{ L.sens }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if titre %}{{ titre }} · {% endif %}{{ t.meta.titre }}</title>
+<meta name="description" content="{{ t.meta.description }}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v={{ config.construit_le | truncate(16, true, '') }}">
+{%- for autre in config.langues %}
+<link rel="alternate" hreflang="{{ autre.code }}" href="/{{ autre.code }}/{{ slug }}">
+{%- endfor %}
+</head>
+<body class="page-{{ page_id }}{% if parcours %} parcours{% endif %}">
+{% include "icones.njk" %}
+<a class="passer" href="#contenu">{{ t.nav.passer }}</a>
+
+{% if parcours and config.mode_demo %}
+<div class="bandeau-demo" role="note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>{{ t.commun.demo_bandeau }}</span></div>
+{% elif config.variante_test %}
+<div class="bandeau-demo bandeau-test" role="note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Version de test reliée à la base : les rendez-vous sont marqués « test ». Données inventées uniquement.</span></div>
+{% endif %}
+
+<header class="entete">
+  <div class="entete-in">
+    <a class="logo" href="{{ lien }}" aria-label="{{ t.meta.titre }}, {{ t.nav.accueil }}"><img src="/assets/img/logo.svg" alt="" width="104" height="94"></a>
+    <nav class="nav-principale" aria-label="{{ t.nav.menu }}">
+      <ul>
+        <li><a href="{{ lien }}services/"{% if page_id == 'services' %} aria-current="page"{% endif %}>{{ t.nav.services }}</a></li>
+        <li><a href="{{ lien }}qui-sommes-nous/"{% if page_id == 'qui' %} aria-current="page"{% endif %}>{{ t.nav.qui }}</a></li>
+        <li><a href="{{ lien }}evenements/"{% if page_id == 'evenements' %} aria-current="page"{% endif %}>{{ t.nav.evenements }}</a></li>
+        <li><a href="{{ lien }}contact/"{% if page_id == 'contact' %} aria-current="page"{% endif %}>{{ t.nav.contact }}</a></li>
+      </ul>
+    </nav>
+    <div class="entete-actions">
+      <button class="btn-langue" type="button" aria-haspopup="dialog" aria-controls="panneau-langues" aria-expanded="false" data-ouvre="panneau-langues">
+        <svg class="ico" aria-hidden="true"><use href="#i-langue"/></svg>
+        <span class="nom-langue" lang="{{ L.code }}">{{ L.nom }}</span>
+        <span class="sr">, {{ t.nav.choisir_langue }}</span>
+      </button>
+      <a class="btn btn-vert btn-rdv-entete" href="{{ lien }}rendez-vous/">{{ t.nav.rdv }}</a>
+      <button class="btn-menu" type="button" aria-controls="panneau-menu" aria-expanded="false" data-ouvre="panneau-menu">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr">{{ t.nav.menu }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{# Panneau des langues : chaque langue écrite dans sa propre langue, sans drapeau #}
+<div class="panneau" id="panneau-langues" role="dialog" aria-modal="true" aria-labelledby="titre-langues" hidden>
+  <div class="panneau-in">
+    <div class="panneau-tete">
+      <h2 id="titre-langues">{{ t.nav.choisir_langue }}</h2>
+      <button class="btn-fermer" type="button" data-ferme><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg><span class="sr">{{ t.nav.fermer }}</span></button>
+    </div>
+    <ul class="liste-langues">
+      {%- for autre in config.langues %}
+      <li><a href="/{{ autre.code }}/{{ slug }}" lang="{{ autre.code }}" dir="{{ autre.sens }}" hreflang="{{ autre.code }}" data-langue="{{ autre.code }}"{% if autre.code == L.code %} aria-current="true"{% endif %}>{{ autre.nom }}{% if autre.code == L.code %}<svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>{% endif %}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>
+
+<div class="panneau panneau-menu" id="panneau-menu" role="dialog" aria-modal="true" aria-label="{{ t.nav.menu }}" hidden>
+  <div class="panneau-in">
+    <div class="panneau-tete">
+      <span class="panneau-titre">{{ t.nav.menu }}</span>
+      <button class="btn-fermer" type="button" data-ferme><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg><span class="sr">{{ t.nav.fermer }}</span></button>
+    </div>
+    <ul class="liste-menu">
+      <li><a href="{{ lien }}">{{ t.nav.accueil }}</a></li>
+      <li><a href="{{ lien }}rendez-vous/" class="fort"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg>{{ t.nav.rdv }}</a></li>
+      <li><a href="{{ lien }}depot/" class="fort"><svg class="ico" aria-hidden="true"><use href="#i-envoi"/></svg>{{ t.nav.depot }}</a></li>
+      <li><a href="{{ lien }}services/">{{ t.nav.services }}</a></li>
+      <li><a href="{{ lien }}qui-sommes-nous/">{{ t.nav.qui }}</a></li>
+      <li><a href="{{ lien }}evenements/">{{ t.nav.evenements }}</a></li>
+      <li><a href="{{ lien }}contact/">{{ t.nav.contact }}</a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="contenu" tabindex="-1">
+{{ content | safe }}
+</main>
+
+<footer class="pied">
+  <div class="pied-in">
+    <div class="pied-col">
+      <div class="pied-logo"><img src="/assets/img/logo.svg" alt="" width="104" height="94"></div>
+      <p>{{ t.pied.texte }}</p>
+    </div>
+    <div class="pied-col">
+      <h2 class="pied-titre">{{ t.commun.horaires }}</h2>
+      <p><strong>{{ t.commun.sans_rdv }}</strong><br>{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sans_rendez_vous.debut | heure(L.code), fin: config.horaires.sans_rendez_vous.fin | heure(L.code)}) }}</p>
+      <p><strong>{{ t.commun.sur_rdv }}</strong><br>{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sur_rendez_vous.debut | heure(L.code), fin: config.horaires.sur_rendez_vous.fin | heure(L.code)}) }}</p>
+    </div>
+    <div class="pied-col">
+      <h2 class="pied-titre">{{ t.nav.contact }}</h2>
+      <address>
+        <p><bdi>{{ config.asbl.adresse_ligne1 }}</bdi><br><bdi>{{ config.asbl.adresse_ligne2 }}</bdi><br>{{ config.asbl.ville }}</p>
+        <p>{% for tel in config.asbl.telephones %}<a href="tel:{{ tel.lien }}" dir="ltr">{{ tel.affiche }}</a><br>{% endfor %}
+        <a href="mailto:{{ config.asbl.email }}"><bdi>{{ config.asbl.email }}</bdi></a></p>
+      </address>
+      {%- if config.reseaux_actifs.length %}
+      <ul class="reseaux">{% for r in config.reseaux_actifs %}<li><a href="{{ r.url }}" rel="noopener">{{ r.nom | capitalize }}</a></li>{% endfor %}</ul>
+      {%- endif %}
+    </div>
+    <div class="pied-col">
+      <ul class="pied-liens">
+        <li><a href="{{ lien }}donnees/">{{ t.nav.donnees }}</a></li>
+        <li><a href="{{ lien }}mentions-legales/">{{ t.nav.mentions }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="pied-bas">© {{ t.pied.droits }}</p>
+</footer>
+
+{# Barre d'actions toujours visible sur téléphone #}
+<nav class="barre-mobile" aria-label="{{ t.commun.appeler }}, {{ t.commun.itineraire }}">
+  <a href="tel:{{ tel1.lien }}"><svg class="ico" aria-hidden="true"><use href="#i-telephone"/></svg><span>{{ t.commun.appeler }}</span></a>
+  <a href="{{ itineraire }}" rel="noopener" target="_blank"><svg class="ico" aria-hidden="true"><use href="#i-itineraire"/></svg><span>{{ t.commun.itineraire }}</span></a>
+  {% if page_id != 'rdv' %}<a href="{{ lien }}rendez-vous/" class="principal"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg><span>{{ t.nav.rdv }}</span></a>{% endif %}
+</nav>
+
+<script type="module" src="/assets/js/site.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

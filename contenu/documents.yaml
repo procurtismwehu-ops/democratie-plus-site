@@ -1,0 +1,124 @@
+# =====================================================================
+#  LISTES DE DOCUMENTS PAR DÉMARCHE
+#  ⚠ Liste indicative, à valider par l'asbl (le père de Loucas).
+#
+#  Ces listes s'affichent à 3 endroits : la page de dépôt, les fiches
+#  « Nos services » et l'écran de confirmation du rendez-vous.
+#
+#  Pour modifier un document : changez le texte français (fr), puis
+#  les autres langues. Pour en supprimer un : effacez ses lignes
+#  (de « - id: » jusqu'à la ligne avant le « - id: » suivant).
+#  « id » est le code envoyé au logiciel interne avec chaque document :
+#  ne pas le changer (minuscules et _ seulement). Les documents ajoutés
+#  dans « Autre document » ont le code « autre ».
+# =====================================================================
+
+# Documents demandés pour TOUTES les démarches
+communs:
+  - id: passeport
+    fr: "Passeport ou document d'identité"
+    nl: "Paspoort of identiteitsdocument"
+    en: "Passport or identity document"
+    ar: "جواز السفر أو وثيقة الهوية"
+  - id: titre_sejour
+    fr: "Titre de séjour ou carte actuelle, si vous en avez un"
+    nl: "Verblijfsdocument of huidige kaart, als u er een heeft"
+    en: "Residence permit or current card, if you have one"
+    ar: "بطاقة الإقامة أو البطاقة الحالية، إن وُجدت"
+  - id: lettres_recues
+    fr: "Toutes les lettres reçues de l'Office des étrangers, de la commune ou du CCE"
+    nl: "Alle brieven van de Dienst Vreemdelingenzaken, de gemeente of de RVV"
+    en: "All letters received from the Immigration Office, the municipality or the CCE (Aliens Litigation Council)"
+    ar: "جميع الرسائل الواردة من مكتب الأجانب أو البلدية أو مجلس منازعات الأجانب (CCE)"
+
+# Documents en plus, selon la démarche
+demarches:
+  nationalite:
+    - id: acte_naissance
+      fr: "Acte de naissance"
+      nl: "Geboorteakte"
+      en: "Birth certificate"
+      ar: "شهادة الميلاد"
+    - id: preuve_residence_legale
+      fr: "Preuves de résidence légale en Belgique"
+      nl: "Bewijzen van wettig verblijf in België"
+      en: "Proof of legal residence in Belgium"
+      ar: "ما يثبت إقامتك القانونية في بلجيكا"
+    - id: preuve_integration
+      fr: "Preuves d'intégration : diplôme, formation, travail, cours de langue"
+      nl: "Bewijzen van integratie: diploma, opleiding, werk, taalcursus"
+      en: "Proof of integration: diploma, training, work, language course"
+      ar: "ما يثبت الاندماج: شهادة دراسية، تكوين، عمل، دروس لغة"
+    - id: preuve_participation_economique
+      fr: "Preuves de participation économique (fiches de paie, contrats, attestations)"
+      nl: "Bewijzen van economische participatie (loonfiches, contracten, attesten)"
+      en: "Proof of economic participation (payslips, contracts, certificates)"
+      ar: "ما يثبت المشاركة الاقتصادية (كشوف الرواتب، العقود، الشهادات)"
+
+  regularisation:
+    - id: preuve_presence
+      fr: "Preuves de présence en Belgique dans le temps (factures, attestations, rendez-vous)"
+      nl: "Bewijzen van aanwezigheid in België door de jaren heen (facturen, attesten, afspraken)"
+      en: "Proof of presence in Belgium over time (bills, certificates, appointments)"
+      ar: "ما يثبت وجودك في بلجيكا على مرّ السنين (فواتير، شهادات، مواعيد)"
+    - id: preuve_integration
+      fr: "Preuves d'intégration : attestations, cours, bénévolat, témoignages"
+      nl: "Bewijzen van integratie: attesten, cursussen, vrijwilligerswerk, getuigenissen"
+      en: "Proof of integration: certificates, courses, volunteering, testimonies"
+      ar: "ما يثبت الاندماج: شهادات، دروس، عمل تطوعي، شهادات من أشخاص يعرفونك"
+    - id: documents_medicaux
+      fr: "Documents médicaux, si votre demande est liée à la santé"
+      nl: "Medische documenten, als uw aanvraag met uw gezondheid te maken heeft"
+      en: "Medical documents, if your request is related to your health"
+      ar: "وثائق طبية، إذا كان طلبك مرتبطًا بحالتك الصحية"
+    - id: decisions_recues
+      fr: "Décisions et lettres déjà reçues"
+      nl: "Beslissingen en brieven die u al ontving"
+      en: "Decisions and letters you have already received"
+      ar: "القرارات والرسائل التي توصلت بها من قبل"
+
+  visa_regroupement:
+    - id: preuve_lien_familial
+      fr: "Acte de mariage ou de naissance qui prouve le lien familial"
+      nl: "Huwelijks- of geboorteakte die de familieband bewijst"
+      en: "Marriage or birth certificate proving the family link"
+      ar: "عقد الزواج أو شهادة الميلاد التي تثبت صلة القرابة"
+    - id: preuve_revenus
+      fr: "Preuves de revenus de la personne qui vit en Belgique"
+      nl: "Bewijzen van inkomen van de persoon die in België woont"
+      en: "Proof of income of the person living in Belgium"
+      ar: "ما يثبت دخل الشخص المقيم في بلجيكا"
+    - id: preuve_logement
+      fr: "Bail ou preuve de logement"
+      nl: "Huurcontract of bewijs van huisvesting"
+      en: "Lease or proof of housing"
+      ar: "عقد الكراء أو ما يثبت السكن"
+    - id: assurance_maladie
+      fr: "Assurance maladie"
+      nl: "Ziektekostenverzekering"
+      en: "Health insurance"
+      ar: "التأمين الصحي"
+
+  asile_protection:
+    - id: annexe_demande_protection
+      fr: "Annexe ou attestation de demande de protection"
+      nl: "Bijlage of attest van uw verzoek om bescherming"
+      en: "Annex or certificate of your application for protection"
+      ar: "الملحق أو شهادة طلب الحماية"
+    - id: documents_cgra
+      fr: "Convocations et décisions du CGRA"
+      nl: "Oproepingen en beslissingen van het CGVS"
+      en: "Notices and decisions from the CGRS (CGRA)"
+      ar: "الاستدعاءات والقرارات الصادرة عن المفوضية العامة للاجئين وعديمي الجنسية (CGRA)"
+    - id: elements_recit
+      fr: "Tout document qui appuie votre récit (photos, articles, attestations)"
+      nl: "Elk document dat uw verhaal ondersteunt (foto's, artikels, attesten)"
+      en: "Any document supporting your story (photos, articles, certificates)"
+      ar: "كل وثيقة تدعم روايتك (صور، مقالات، شهادات)"
+
+  autre:
+    - id: document_demande
+      fr: "Tout document lié à votre demande"
+      nl: "Elk document dat met uw vraag te maken heeft"
+      en: "Any document related to your request"
+      ar: "كل وثيقة لها علاقة بطلبك"

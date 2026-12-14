@@ -1,0 +1,16 @@
+# =====================================================================
+#  ÉVÈNEMENTS À VENIR
+#  Liste vide = la page affiche « Pas d'évènement prévu pour le moment ».
+#  Pour ajouter un évènement, retirer les # devant le modèle ci-dessous
+#  et remplir. Supprimer l'évènement une fois passé.
+# =====================================================================
+evenements: []
+#  - date: "Jeudi 15 janvier 2027, 18 h"
+#    lieu: "Rue des Deux Églises 111a"
+#    titre:
+#      fr: "Séance d'information : la nationalité belge"
+#      nl: "Infosessie: de Belgische nationaliteit"
+#      en: "Information session: Belgian nationality"
+#      ar: "جلسة إعلامية: الجنسية البلجيكية"
+#    description:
+#      fr: "Gratuit, sans inscription."

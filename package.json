@@ -1,0 +1,16 @@
+{
+  "name": "democratie-plus-site",
+  "version": "1.0.0",
+  "description": "Site de l'asbl Démocratie Plus (maquette : rendez-vous et dépôt de documents)",
+  "scripts": {
+    "construire": "eleventy",
+    "apercu": "eleventy --serve"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^5.6.0"
+  },
+  "private": true
+}

@@ -1,0 +1,53 @@
+---
+permalink: "/index.html"
+---
+{#- Page d'entrée : propose la langue. Si une langue a déjà été choisie, on y va directement. -#}
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démocratie Plus</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>
+  // Redirection immédiate vers la langue déjà choisie (mémorisée sur l'appareil)
+  (function () {
+    var codes = [{% for l in config.langues %}"{{ l.code }}"{% if not loop.last %},{% endif %}{% endfor %}];
+    try { var l = localStorage.getItem("dp_langue"); if (l && codes.indexOf(l) > -1) location.replace(l + "/" + location.hash); } catch (e) {}
+  })();
+</script>
+</head>
+<body class="choix-langue-page">
+  <div class="boite">
+    <img src="/assets/img/logo.svg" alt="Démocratie Plus" width="89" height="80">
+    <p class="bienvenue">{% for l in config.langues %}<span lang="{{ l.code }}" dir="{{ l.sens }}">{{ T[l.code].langue_page.texte }}</span>{% endfor %}</p>
+    <ul class="liste-langues">
+      {%- for l in config.langues %}
+      <li><a href="/{{ l.code }}/" lang="{{ l.code }}" dir="{{ l.sens }}" hreflang="{{ l.code }}" data-langue="{{ l.code }}">{{ l.nom }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+<script>
+  // Met en avant la langue du téléphone ou de l'ordinateur
+  (function () {
+    var nav = (navigator.languages || [navigator.language || ""]).map(function (x) { return x.slice(0, 2).toLowerCase(); });
+    var liens = document.querySelectorAll("[data-langue]");
+    for (var i = 0; i < nav.length; i++) {
+      for (var j = 0; j < liens.length; j++) {
+        if (liens[j].getAttribute("data-langue") === nav[i]) {
+          liens[j].classList.add("suggere");
+          liens[j].parentNode.parentNode.insertBefore(liens[j].parentNode, liens[j].parentNode.parentNode.firstChild);
+          return;
+        }
+      }
+    }
+  })();
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-langue]"); if (!a) return;
+    try { localStorage.setItem("dp_langue", a.getAttribute("data-langue")); } catch (x) {}
+  });
+</script>
+</body>
+</html>

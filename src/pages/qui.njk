@@ -1,0 +1,32 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/qui-sommes-nous/"
+layout: base.njk
+page_id: qui
+slug: "qui-sommes-nous/"
+eleventyComputed:
+  titre: "{{ T[L.code].qui.titre }}"
+---
+{%- set t = T[L.code] -%}
+<div class="tete-page"><div class="conteneur"><h1>{{ t.qui.titre }}</h1><p>{{ t.qui.intro }}</p></div></div>
+<section>
+  <div class="etroit texte">
+    <h2>{{ t.qui.histoire_titre }}</h2>
+    <p>{{ t.qui.histoire_texte }}</p>
+    <h2>{{ t.qui.vision_titre }}</h2>
+    <p>{{ t.qui.vision_texte }}</p>
+    <h2>{{ t.qui.axes_titre }}</h2>
+    <ul class="axes">
+      {%- set icos = ["nationalite", "groupe", "livre", "main"] %}
+      {%- for i in [1, 2, 3, 4] %}
+      <li class="carte"><span class="carte-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ icos[i - 1] }}"/></svg></span><span><h3>{{ t.qui["axe" + i + "_titre"] }}</h3><p>{{ t.qui["axe" + i + "_texte"] }}</p></span></li>
+      {%- endfor %}
+    </ul>
+    <h2>{{ t.qui.principes_titre }}</h2>
+    <ul class="liste-docs">
+      {%- for i in [1, 2, 3, 4] %}<li><svg class="ico" aria-hidden="true"><use href="#i-coeur"/></svg><span>{{ t.qui["principe" + i] }}</span></li>{% endfor %}
+    </ul>
+    <h2>{{ t.qui.rapports_titre }}</h2>
+    <p>{{ t.qui.rapports_texte | marquer | safe }}</p>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/depot/"
+layout: base.njk
+page_id: depot
+slug: "depot/"
+parcours: true
+eleventyComputed:
+  titre: "{{ T[L.code].depot.titre }}"
+---
+{%- set t = T[L.code] -%}
+{%- set d = t.depot -%}
+<div class="parcours-in" id="depot">
+  <noscript><p class="ecran">JavaScript…</p></noscript>
+  <div class="ecran" data-etat="chargement"><p class="chargement">{{ d.charge }}</p></div>
+
+  <div class="ecran message-etat" data-etat="sans-lien" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg>
+    <h1>{{ d.sans_lien_titre }}</h1>
+    <p>{{ d.sans_lien_texte }}</p>
+    <p>{{ d.sans_lien_rdv }}</p>
+    <p><a class="btn btn-vert btn-large" href="/{{ L.code }}/rendez-vous/"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg>{{ t.nav.rdv }}</a></p>
+    {%- if config.mode_demo %}
+    <div class="encadre" style="text-align:start;background:var(--demo)">
+      <h2 style="font-size:1.1rem">{{ d.demo_titre }}</h2>
+      <p>{{ d.demo_texte }}</p>
+      <ul class="liens-demo">
+        <li><a href="/{{ L.code }}/depot/#demo-nationalite-7Qx2Lm9VbT4kWc8RzN3pYa">Amina Test · {{ t.demarches.nationalite.titre }}</a></li>
+        <li><a href="/{{ L.code }}/depot/#demo-regularisation-K4vB9nE2sXq7Hd1MtLw6Zc">Yusuf Test · {{ t.demarches.regularisation.titre }}</a></li>
+        <li><a href="/{{ L.code }}/depot/#demo-expire-P8cN3rT6yJm1Ws5Gb9QeVd">{{ d.expire_titre }}</a></li>
+      </ul>
+    </div>
+    {%- endif %}
+  </div>
+
+  <div class="ecran message-etat" data-etat="expire" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-horloge"/></svg>
+    <h1>{{ d.expire_titre }}</h1>
+    <p>{{ d.expire_texte }}</p>
+    <p><a class="btn btn-noir btn-large" href="tel:{{ config.asbl.telephones[0].lien }}"><svg class="ico" aria-hidden="true"><use href="#i-telephone"/></svg>{{ t.commun.appeler }} <span dir="ltr">{{ config.asbl.telephones[0].affiche }}</span></a></p>
+  </div>
+
+  <div data-etat="formulaire" hidden>
+    <div class="ecran">
+      <h1 style="font-size:clamp(1.4rem,5vw,1.8rem)" data-bonjour></h1>
+      <p class="aide">{{ d.intro }}</p>
+      <p class="rappel" data-validite></p>
+      <details class="faq" open style="border:0">
+        <summary>{{ d.conseils_titre }}</summary>
+        <ul class="conseils">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-plat"/></svg>{{ d.conseil1 }}</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-lumiere"/></svg>{{ d.conseil2 }}</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>{{ d.conseil3 }}</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-rectoverso"/></svg>{{ d.conseil4 }}</li>
+        </ul>
+      </details>
+    </div>
+    <div style="margin-top:1rem" data-docs></div>
+    <div class="ecran" style="margin-top:1rem">
+      <p class="compteur" data-compteur aria-live="polite"></p>
+      <p class="rappel"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>{{ d.trompe }}</span></p>
+      <p class="note-indicative"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>{{ t.commun.liste_indicative }}</p>
+      <button type="button" class="btn btn-vert btn-large" data-terminer><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>{{ d.fin_bouton }}</button>
+    </div>
+  </div>
+
+  <div class="ecran message-etat" data-etat="merci" tabindex="-1" hidden>
+    <span class="gros-ok" style="display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--vert-fonce);color:#fff"><svg class="ico" aria-hidden="true" style="width:40px;height:40px;stroke-width:3"><use href="#i-ok"/></svg></span>
+    <h1>{{ d.merci_titre }}</h1>
+    <p>{{ d.merci_texte }}</p>
+    <p><button type="button" class="btn btn-contour" data-rajouter>{{ d.merci_ajouter }}</button></p>
+  </div>
+</div>
+{% include "donnees-js.njk" %}
+<script type="module" src="/assets/js/depot.js"></script>

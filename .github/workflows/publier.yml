@@ -1,0 +1,39 @@
+# Publie le site sur GitHub Pages à chaque modification.
+# 1) la maquette (mode démonstration) à l'adresse principale ;
+# 2) une copie de test reliée à la base (rendez-vous marqués « test »)
+#    dans le dossier /essai/, non référencée.
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Maquette (démonstration)
+        run: npx @11ty/eleventy
+        env: { DP_PREFIXE: "/${{ github.event.repository.name }}/" }
+      - name: Copie de test reliée à la base
+        run: npx @11ty/eleventy --output=_site/essai
+        env: { DP_PREFIXE: "/${{ github.event.repository.name }}/essai/", DP_MODE: reel }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

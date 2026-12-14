@@ -1,0 +1,25 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/mentions-legales/"
+layout: base.njk
+page_id: mentions
+slug: "mentions-legales/"
+eleventyComputed:
+  titre: "{{ T[L.code].mentions.titre }}"
+---
+{%- set t = T[L.code] -%}
+<div class="tete-page"><div class="conteneur"><h1>{{ t.mentions.titre }}</h1></div></div>
+<section>
+  <div class="etroit texte">
+    <h2>{{ t.mentions.editeur_titre }}</h2>
+    <p>{{ t.mentions.editeur_texte | marquer | safe }}</p>
+    <h2>{{ t.mentions.contact_titre }}</h2>
+    <p>{% for tel in config.asbl.telephones %}<a href="tel:{{ tel.lien }}" dir="ltr">{{ tel.affiche }}</a> · {% endfor %}<a href="mailto:{{ config.asbl.email }}"><bdi>{{ config.asbl.email }}</bdi></a></p>
+    <h2>{{ t.mentions.hebergement_titre }}</h2>
+    <p>{{ t.mentions.hebergement_texte }}</p>
+    <h2>{{ t.mentions.info_titre }}</h2>
+    <p>{{ t.mentions.info_texte }}</p>
+    <h2>{{ t.mentions.credits_titre }}</h2>
+    <p>{{ t.mentions.credits_texte }}</p>
+  </div>
+</section>

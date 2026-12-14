@@ -1,0 +1,9 @@
+---
+permalink: "/404.html"
+---
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Démocratie Plus</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/css/site.css"></head>
+<body class="choix-langue-page"><div class="boite">
+<img src="/assets/img/logo.svg" alt="Démocratie Plus" width="89" height="80">
+{% for l in config.langues %}<p lang="{{ l.code }}" dir="{{ l.sens }}"><strong>{{ T[l.code].erreur404.titre }}</strong> <a href="/{{ l.code }}/">{{ T[l.code].erreur404.texte }}</a></p>{% endfor %}
+</div></body></html>

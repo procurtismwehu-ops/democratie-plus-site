@@ -1,0 +1,26 @@
+{#- Données transmises au JavaScript des parcours (aucune donnée personnelle ici) -#}
+{%- set t = T[L.code] -%}
+{%- set docs = { communs: [], par: {} } -%}
+<script type="application/json" id="dp-donnees">
+{
+  "langue": {{ L.code | dump | safe }},
+  "voix": {{ L.voix | dump | safe }},
+  "racine": {{ ("/" | url) | dump | safe }},
+  "mode_demo": {{ config.mode_demo | dump | safe }},
+  "marquer_comme_test": {{ config.marquer_comme_test | dump | safe }},
+  "supabase": {{ config.supabase | dump | safe }},
+  "horaires": {{ config.horaires | dump | safe }},
+  "rdv": {{ config.rendez_vous | dump | safe }},
+  "jours_fermes": {{ config.jours_fermes | dump | safe }},
+  "periodes_fermees": {{ config.periodes_fermees | dump | safe }},
+  "depot": {{ config.depot | dump | safe }},
+  "asbl": {{ config.asbl | dump | safe }},
+  "langues": [{% for l in config.langues %}{"code": {{ l.code | dump | safe }}, "nom": {{ l.nom | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}],
+  "demarches": { {% for code, d in t.demarches %}{{ code | dump | safe }}: {{ d.titre | dump | safe }}{% if not loop.last %},{% endif %}{% endfor %} },
+  "docs": {
+    "communs": [{% for d in config.documents.communs %}{"id": {{ d.id | dump | safe }}, "label": {{ (d[L.code] or d.fr) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}],
+    "par": { {% for code, liste in config.documents.demarches %}{{ code | dump | safe }}: [{% for d in liste %}{"id": {{ d.id | dump | safe }}, "label": {{ (d[L.code] or d.fr) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]{% if not loop.last %},{% endif %}{% endfor %} }
+  },
+  "t": { "rdv": {{ t.rdv | dump | safe }}, "depot": {{ t.depot | dump | safe }}, "commun": {{ t.commun | dump | safe }}, "nav": {{ t.nav | dump | safe }} }
+}
+</script>

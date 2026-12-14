@@ -1,0 +1,20 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/donnees/"
+layout: base.njk
+page_id: donnees
+slug: "donnees/"
+eleventyComputed:
+  titre: "{{ T[L.code].donnees.titre }}"
+---
+{%- set t = T[L.code] -%}
+<div class="tete-page"><div class="conteneur"><h1>{{ t.donnees.titre }}</h1><p>{{ t.donnees.intro }}</p></div></div>
+<section>
+  <div class="etroit texte">
+    {%- for i in range(1, 11) %}
+    <h2>{{ t.donnees["s" + i + "_titre"] }}</h2>
+    <p>{{ t.donnees["s" + i + "_texte"] | remplir({email: '<a href="mailto:' + config.asbl.email + '">' + config.asbl.email + '</a>'}) | marquer | safe }}</p>
+    {%- endfor %}
+    <p><em>{{ t.donnees.maj }}</em></p>
+  </div>
+</section>

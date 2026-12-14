@@ -1,0 +1,141 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/rendez-vous/"
+layout: base.njk
+page_id: rdv
+slug: "rendez-vous/"
+parcours: true
+eleventyComputed:
+  titre: "{{ T[L.code].rdv.titre }}"
+---
+{%- set t = T[L.code] -%}
+{%- set r = t.rdv -%}
+{#- Le parcours est écrit ici en entier ; rdv.js n'affiche qu'un écran à la fois. -#}
+<div class="parcours-in" id="rdv">
+  <div class="progression">
+    <button type="button" class="btn-retour" data-retour hidden><svg class="ico flip" aria-hidden="true"><use href="#i-retour"/></svg>{{ t.commun.retour }}</button>
+    <div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="{{ r.titre }}"><span></span></div>
+    <span class="etape-num" data-etape-num></span>
+  </div>
+
+  {# Étape 0 : langue #}
+  <section class="ecran" data-ecran="langue" tabindex="-1" hidden aria-labelledby="q-langue">
+    <div class="question"><h1 id="q-langue">{{ r.q_langue }}</h1></div>
+    <ul class="choix">
+      {%- for l in config.langues %}
+      <li><a class="option" href="/{{ l.code }}/rendez-vous/" lang="{{ l.code }}" dir="{{ l.sens }}" data-langue="{{ l.code }}" style="text-decoration:none;font-family:system-ui,sans-serif"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-langue"/></svg></span><span class="opt-txt">{{ l.nom }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {# Étape 1 : démarche #}
+  <section class="ecran" data-ecran="demarche" tabindex="-1" hidden aria-labelledby="q-demarche">
+    <div class="question"><h1 id="q-demarche">{{ r.q_demarche }}</h1><button type="button" class="btn-ecouter" data-ecouter hidden aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-ecouter"/></svg>{{ t.commun.ecouter }}</button></div>
+    <p class="aide">{{ r.intro }}</p>
+    <ul class="choix">
+      {%- for code, d in t.demarches %}
+      <li><button type="button" class="option" data-champ="demarche" data-valeur="{{ code }}" aria-pressed="false"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ icones[code] }}"/></svg></span><span class="opt-txt">{{ d.titre if code != 'autre' else d.titre + ' / ' + r.nsp }}</span><svg class="ico coche" aria-hidden="true"><use href="#i-ok"/></svg></button></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {# Étape 2 : lettre avec délai #}
+  <section class="ecran" data-ecran="lettre" tabindex="-1" hidden aria-labelledby="q-lettre">
+    <div class="question"><h1 id="q-lettre">{{ r.q_lettre }}</h1><button type="button" class="btn-ecouter" data-ecouter hidden aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-ecouter"/></svg>{{ t.commun.ecouter }}</button></div>
+    <p class="aide">{{ r.q_lettre_aide }}</p>
+    <ul class="choix">
+      <li><button type="button" class="option" data-champ="courrier_delai" data-valeur="oui" aria-pressed="false"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="opt-txt">{{ r.oui }}</span><svg class="ico coche" aria-hidden="true"><use href="#i-ok"/></svg></button></li>
+      <li><button type="button" class="option" data-champ="courrier_delai" data-valeur="non" aria-pressed="false"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg></span><span class="opt-txt">{{ r.non }}</span><svg class="ico coche" aria-hidden="true"><use href="#i-ok"/></svg></button></li>
+      <li><button type="button" class="option" data-champ="courrier_delai" data-valeur="ne_sait_pas" aria-pressed="false"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg></span><span class="opt-txt">{{ r.nsp }}</span><svg class="ico coche" aria-hidden="true"><use href="#i-ok"/></svg></button></li>
+    </ul>
+    <div class="sous-question" data-sous="quand" hidden>
+      <h2 style="font-size:1.25rem" id="q-quand">{{ r.q_quand }}</h2>
+      <ul class="choix" aria-labelledby="q-quand">
+        {%- set anc = [["moins_1_semaine", r.quand_1], ["1_2_semaines", r.quand_2], ["2_4_semaines", r.quand_3], ["plus_1_mois", r.quand_4], ["ne_sait_pas", r.nsp]] %}
+        {%- for a in anc %}
+        <li><button type="button" class="option" data-champ="courrier_anciennete" data-valeur="{{ a[0] }}" aria-pressed="false"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-horloge"/></svg></span><span class="opt-txt">{{ a[1] }}</span><svg class="ico coche" aria-hidden="true"><use href="#i-ok"/></svg></button></li>
+        {%- endfor %}
+      </ul>
+      <div class="champ" style="margin-top:1rem">
+        <label for="date-lettre">{{ r.quand_date }}</label>
+        <input type="date" id="date-lettre" data-champ-date="courrier_recu_le">
+      </div>
+      <div class="alerte-urgent" data-urgent role="alert" hidden>
+        <svg class="ico" aria-hidden="true"><use href="#i-alerte"/></svg>
+        <div><strong>{{ r.urgent_titre }}</strong><p>{{ r.urgent_texte }}</p>
+          <p><a class="btn btn-noir" href="tel:{{ config.asbl.telephones[0].lien }}"><svg class="ico" aria-hidden="true"><use href="#i-telephone"/></svg>{{ t.commun.appeler }} <span dir="ltr">{{ config.asbl.telephones[0].affiche }}</span></a></p>
+          <p style="margin:0">{{ r.urgent_continuer }}</p></div>
+      </div>
+      <div class="actions-ecran"><button type="button" class="btn btn-vert btn-large" data-suivant>{{ t.commun.suivant }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></button></div>
+    </div>
+  </section>
+
+  {# Étape 3 : démarche en cours #}
+  <section class="ecran" data-ecran="en_cours" tabindex="-1" hidden aria-labelledby="q-en-cours">
+    <div class="question"><h1 id="q-en-cours">{{ r.q_en_cours }}</h1><button type="button" class="btn-ecouter" data-ecouter hidden aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-ecouter"/></svg>{{ t.commun.ecouter }}</button></div>
+    <p class="aide">{{ r.q_en_cours_aide }}</p>
+    <ul class="choix">
+      <li><button type="button" class="option" data-champ="demarche_en_cours" data-valeur="oui" aria-pressed="false"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg></span><span class="opt-txt">{{ r.oui }}</span><svg class="ico coche" aria-hidden="true"><use href="#i-ok"/></svg></button></li>
+      <li><button type="button" class="option" data-champ="demarche_en_cours" data-valeur="non" aria-pressed="false"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg></span><span class="opt-txt">{{ r.non }}</span><svg class="ico coche" aria-hidden="true"><use href="#i-ok"/></svg></button></li>
+      <li><button type="button" class="option" data-champ="demarche_en_cours" data-valeur="ne_sait_pas" aria-pressed="false"><span class="opt-ico"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg></span><span class="opt-txt">{{ r.nsp }}</span><svg class="ico coche" aria-hidden="true"><use href="#i-ok"/></svg></button></li>
+    </ul>
+  </section>
+
+  {# Étape 4 : contact #}
+  <section class="ecran" data-ecran="contact" tabindex="-1" hidden aria-labelledby="q-contact">
+    <div class="question"><h1 id="q-contact">{{ r.q_contact }}</h1><button type="button" class="btn-ecouter" data-ecouter hidden aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-ecouter"/></svg>{{ t.commun.ecouter }}</button></div>
+    <form data-form-contact novalidate>
+      <div class="champ">
+        <label for="prenom">{{ r.prenom }} <span aria-hidden="true">*</span><span class="aide-champ" id="aide-prenom">{{ r.prenom_aide }}</span></label>
+        <input type="text" id="prenom" name="prenom" autocomplete="given-name" required aria-describedby="aide-prenom err-prenom" maxlength="60">
+        <p class="erreur" id="err-prenom" aria-live="polite"></p>
+      </div>
+      <div class="champ">
+        <label for="tel">{{ r.tel }} <span aria-hidden="true">*</span><span class="aide-champ" id="aide-tel">{{ r.tel_aide }}</span></label>
+        <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" required dir="ltr" placeholder="0470 00 00 00" aria-describedby="aide-tel err-tel" maxlength="25">
+        <p class="erreur" id="err-tel" aria-live="polite"></p>
+      </div>
+      <div class="champ"><label class="case"><input type="checkbox" name="whatsapp"> <span>{{ r.whatsapp }}</span></label></div>
+      <div class="champ">
+        <label for="email">{{ r.email }}<span class="aide-champ" id="aide-email">{{ r.email_aide }}</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" dir="ltr" aria-describedby="aide-email err-email" maxlength="120">
+        <p class="erreur" id="err-email" aria-live="polite"></p>
+      </div>
+      <div class="champ">
+        <label for="langue-rdv">{{ r.langue_rdv }}</label>
+        <select id="langue-rdv" name="langue">
+          {%- for l in config.langues %}<option value="{{ l.code }}"{% if l.code == L.code %} selected{% endif %}>{{ l.nom }}</option>{% endfor %}
+          <option value="autre">{{ r.langue_autre }}</option>
+        </select>
+      </div>
+      <div class="actions-ecran"><button type="submit" class="btn btn-vert btn-large">{{ t.commun.suivant }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></button></div>
+    </form>
+    <p class="mention-jamais"><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg><span>{{ r.jamais }}</span></p>
+  </section>
+
+  {# Étape 5 : créneau #}
+  <section class="ecran" data-ecran="creneau" tabindex="-1" hidden aria-labelledby="q-creneau">
+    <div class="question"><h1 id="q-creneau">{{ r.q_creneau }}</h1><button type="button" class="btn-ecouter" data-ecouter hidden aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-ecouter"/></svg>{{ t.commun.ecouter }}</button></div>
+    <p class="aide">{{ r.creneau_aide }}</p>
+    <p class="erreur" data-erreur-creneau aria-live="assertive"></p>
+    <div data-jours class="jours" role="group" aria-label="{{ r.q_creneau }}"></div>
+    <div data-heures class="heures" role="group" aria-live="polite"></div>
+  </section>
+
+  {# Étape 6 : vérification et consentement #}
+  <section class="ecran" data-ecran="confirmer" tabindex="-1" hidden aria-labelledby="q-consent">
+    <div class="question"><h1 id="q-consent">{{ r.q_consent }}</h1></div>
+    <ul class="recap" data-recap></ul>
+    <label class="case"><input type="checkbox" data-consent aria-describedby="err-consent"> <span>{{ r.consent_label }} <a href="/{{ L.code }}/donnees/" target="_blank">{{ r.consent_lien }}</a></span></label>
+    <p class="erreur" id="err-consent" aria-live="polite"></p>
+    <p class="erreur" data-erreur-envoi aria-live="assertive"></p>
+    <div class="actions-ecran"><button type="button" class="btn btn-vert btn-large" data-confirmer><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>{{ r.confirmer }}</button></div>
+    <p class="mention-jamais"><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg><span>{{ r.jamais }}</span></p>
+  </section>
+
+  {# Étape 7 : confirmation (remplie par rdv.js) #}
+  <section class="ecran confirmation" data-ecran="fin" tabindex="-1" hidden aria-live="polite"></section>
+</div>
+{% include "donnees-js.njk" %}
+{% block scripts %}{% endblock %}
+<script type="module" src="/assets/js/rdv.js"></script>

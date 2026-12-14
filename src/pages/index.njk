@@ -1,0 +1,73 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/"
+layout: base.njk
+page_id: accueil
+slug: ""
+---
+{%- set t = T[L.code] -%}
+{%- set lien = "/" + L.code + "/" -%}
+<section class="hero">
+  <div class="conteneur hero-grille">
+    <div>
+      <h1>{{ t.accueil.hero_titre }}</h1>
+      <p class="hero-sous">{{ t.accueil.hero_texte }}</p>
+    </div>
+    <div class="hero-illu">{% include "illu-accueil.njk" %}</div>
+  </div>
+  <div class="conteneur">
+    <div class="actions">
+      <a class="action principale" href="{{ lien }}rendez-vous/">
+        <span class="action-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg></span>
+        <span><strong>{{ t.accueil.action_rdv_titre }}</strong><span class="txt">{{ t.accueil.action_rdv_texte }}</span></span>
+        <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg>
+      </a>
+      <a class="action" href="{{ lien }}depot/">
+        <span class="action-ico"><svg class="ico" aria-hidden="true"><use href="#i-envoi"/></svg></span>
+        <span><strong>{{ t.accueil.action_depot_titre }}</strong><span class="txt">{{ t.accueil.action_depot_texte }}</span></span>
+        <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg>
+      </a>
+      <a class="action" href="{{ lien }}contact/#venir">
+        <span class="action-ico"><svg class="ico" aria-hidden="true"><use href="#i-porte"/></svg></span>
+        <span><strong>{{ t.accueil.action_venir_titre }}</strong><span class="txt">{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sans_rendez_vous.debut | heure(L.code), fin: config.horaires.sans_rendez_vous.fin | heure(L.code)}) }}.</span></span>
+        <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg>
+      </a>
+    </div>
+    <ul class="promesses">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-cadeau"/></svg><span><strong>{{ t.accueil.promesse1_titre }}</strong><span>{{ t.accueil.promesse1_texte }}</span></span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-bulles"/></svg><span><strong>{{ t.accueil.promesse2_titre }}</strong><span>{{ t.accueil.promesse2_texte }}</span></span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg><span><strong>{{ t.accueil.promesse3_titre }}</strong><span>{{ t.accueil.promesse3_texte }}</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fond-doux">
+  <div class="conteneur">
+    <h2>{{ t.accueil.services_titre }}</h2>
+    <ul class="cartes">
+      {%- for code, d in t.demarches %}
+      <li><a class="carte" href="{{ lien }}services/#{{ code }}">
+        <span class="carte-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ icones[code] }}"/></svg></span>
+        <span><h3>{{ d.titre }}</h3><p>{{ d.court }}</p></span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+    <a class="lien-fleche" href="{{ lien }}services/">{{ t.accueil.services_lien }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur bloc-asbl">
+    <div>
+      <h2>{{ t.accueil.asbl_titre }}</h2>
+      <p>{{ t.accueil.asbl_texte }}</p>
+      <a class="lien-fleche" href="{{ lien }}qui-sommes-nous/">{{ t.accueil.asbl_lien }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+    </div>
+    <div class="encadre">
+      <h3>{{ t.commun.horaires }}</h3>
+      <p><strong>{{ t.commun.sans_rdv }}</strong><br>{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sans_rendez_vous.debut | heure(L.code), fin: config.horaires.sans_rendez_vous.fin | heure(L.code)}) }}</p>
+      <p><strong>{{ t.commun.sur_rdv }}</strong><br>{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sur_rendez_vous.debut | heure(L.code), fin: config.horaires.sur_rendez_vous.fin | heure(L.code)}) }}</p>
+      <p style="margin:0"><bdi>{{ config.asbl.adresse_ligne1 }}</bdi>, <bdi>{{ config.asbl.adresse_ligne2 }}</bdi></p>
+    </div>
+  </div>
+</section>

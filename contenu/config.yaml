@@ -1,0 +1,112 @@
+# =====================================================================
+#  RÉGLAGES DU SITE DÉMOCRATIE PLUS
+#  Tout ce qui change souvent se règle ici : coordonnées, horaires,
+#  créneaux de rendez-vous, jours fermés, langues, liens de dépôt.
+#
+#  Comment modifier : sur github.com, ouvrez ce fichier, cliquez sur
+#  le crayon, changez la valeur APRÈS les deux-points, puis
+#  « Commit changes ». Le site se met à jour tout seul en 2 minutes.
+#  Les lignes qui commencent par # sont des explications, pas du code.
+# =====================================================================
+
+# --- Mode de fonctionnement --------------------------------------------
+# MODE_DEMO
+#   true  = maquette : tout est simulé dans le téléphone, rien n'est
+#           envoyé, bandeau « Mode démonstration » visible.
+#   false = vrais appels à la base de l'asbl (Supabase, Francfort).
+#           Ne pas publier en « false » sans le feu vert de Curtis.
+mode_demo: true
+
+# Quand mode_demo est false : true = les rendez-vous et documents sont
+# marqués « test » dans le logiciel interne (p_demo). Garder true tant
+# que le site n'est pas officiellement ouvert au public.
+marquer_comme_test: true
+
+# Connexion à la base (clé PUBLIQUE, faite pour être visible).
+# Ne JAMAIS mettre ici une autre clé (service_role, secret...).
+supabase:
+  url: "https://fpqxgrbodhxnohqepfer.supabase.co"
+  cle_publique: "sb_publishable_EJ6Trz33KNOCQuBxu6FmFg_qM6BaRWD"
+
+# --- Coordonnées de l'asbl ---------------------------------------------
+asbl:
+  nom: "Démocratie Plus"
+  forme: "asbl"
+  adresse_ligne1: "Rue des Deux Églises 111a"
+  adresse_ligne2: "1210 Saint-Josse-ten-Noode"
+  ville: "Bruxelles"
+  email: "democratie-plus@hotmail.com"
+  telephones:
+    - affiche: "02 350 45 80"
+      lien: "+3223504580"
+    - affiche: "0473 38 36 28"
+      lien: "+32473383628"
+  # Position sur la carte (OpenStreetMap)
+  latitude: 50.84898
+  longitude: 4.37433
+  # Réseaux sociaux : laisser "" tant qu'il n'y a pas de vrai lien
+  # (un lien vide est automatiquement caché).
+  reseaux:
+    facebook: ""
+    instagram: ""
+    linkedin: ""
+    whatsapp: ""
+
+# --- Horaires d'ouverture ------------------------------------------------
+# Jours : 1 = lundi ... 5 = vendredi
+horaires:
+  jours_ouverts: [1, 2, 3, 4, 5]
+  sans_rendez_vous: { debut: "09:30", fin: "14:00" }
+  sur_rendez_vous:  { debut: "14:00", fin: "15:30" }
+
+# --- Rendez-vous ---------------------------------------------------------
+# En mode réel, la BASE décide des créneaux libres (horaires, jours
+# fermés, délai minimum, places prises). Les réglages ci-dessous
+# servent à l'affichage et au mode démonstration : les garder alignés
+# avec la base.
+rendez_vous:
+  duree_creneau_minutes: 30      # 30 = créneaux de 14:00, 14:30, 15:00
+  jours_proposes: 10             # combien de jours ouvrables on affiche
+  delai_minimum_heures: 12       # pas de réservation pour dans moins de 12 h
+  personnes_par_creneau: 1       # combien de rendez-vous en même temps
+  # Une lettre reçue il y a moins de X jours = dossier marqué « urgent »
+  urgence_jours: 28
+
+# --- Jours fermés (pas de rendez-vous ces jours-là) --------------------------
+# Format : "AAAA-MM-JJ". Pour une période, écrire "du" et "au".
+jours_fermes:
+  # Jours fériés légaux en Belgique
+  - "2026-12-25"   # Noël
+  - "2027-01-01"   # Nouvel An
+  - "2027-03-29"   # Lundi de Pâques
+  - "2027-05-01"   # Fête du travail
+  - "2027-05-06"   # Ascension
+  - "2027-05-17"   # Lundi de Pentecôte
+  - "2027-07-21"   # Fête nationale
+  - "2027-08-15"   # Assomption
+  - "2027-11-01"   # Toussaint
+  - "2027-11-11"   # Armistice
+  - "2027-12-25"   # Noël
+periodes_fermees:
+  # EXEMPLE à confirmer par l'asbl : congés de fin d'année
+  - { du: "2026-12-24", au: "2027-01-03" }
+
+# --- Dépôt de documents ------------------------------------------------
+depot:
+  validite_lien_jours: 14        # le lien personnel expire après 14 jours
+  taille_max_mo: 10              # taille maximale d'un fichier, en Mo
+  photo_largeur_max_px: 2000     # les photos sont réduites à cette taille
+  photo_qualite: 0.8             # 0.8 = bonne qualité, fichier léger
+  formats: [".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".pdf"]
+  max_documents: 40              # limite fixée par la base
+
+# --- Langues ---------------------------------------------------------------
+# Pour ajouter une langue : copier contenu/traductions/fr.yaml sous le
+# nouveau code (ex. tr.yaml), traduire, puis ajouter une ligne ici.
+# sens: ltr = de gauche à droite, rtl = de droite à gauche.
+langues:
+  - { code: fr, nom: "Français",   sens: ltr, voix: "fr-BE" }
+  - { code: nl, nom: "Nederlands", sens: ltr, voix: "nl-BE" }
+  - { code: en, nom: "English",    sens: ltr, voix: "en-GB" }
+  - { code: ar, nom: "العربية",     sens: rtl, voix: "ar" }
+langue_par_defaut: fr

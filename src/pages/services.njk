@@ -1,0 +1,47 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/services/"
+layout: base.njk
+page_id: services
+slug: "services/"
+eleventyComputed:
+  titre: "{{ T[L.code].services.titre }}"
+---
+{%- set t = T[L.code] -%}
+{%- set lien = "/" + L.code + "/" -%}
+<div class="tete-page">
+  <div class="conteneur">
+    <h1>{{ t.services.titre }}</h1>
+    <p>{{ t.services.intro }}</p>
+    <ul class="sommaire">
+      {%- for code, d in t.demarches %}<li><a href="#{{ code }}">{{ d.titre }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</div>
+<section>
+  <div class="etroit">
+    {%- for code, d in t.demarches %}
+    <article class="fiche" id="{{ code }}">
+      <div class="fiche-tete">
+        <span class="carte-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ icones[code] }}"/></svg></span>
+        <h2>{{ d.titre }}</h2>
+      </div>
+      <h3>{{ t.services.ce_que_fait }}</h3>
+      <p>{{ d.quoi }}</p>
+      <h3>{{ t.services.pour_qui }}</h3>
+      <p>{{ d.pour_qui }}</p>
+      <h3>{{ t.services.documents }}</h3>
+      <ul class="liste-docs">
+        {%- for doc in config.documents.communs %}<li><svg class="ico" aria-hidden="true"><use href="#i-fichier"/></svg><span>{{ doc[L.code] or doc.fr }}</span></li>{% endfor %}
+        {%- for doc in config.documents.demarches[code] %}<li><svg class="ico" aria-hidden="true"><use href="#i-fichier"/></svg><span>{{ doc[L.code] or doc.fr }}</span></li>{% endfor %}
+      </ul>
+      <p class="note-indicative"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>{{ t.commun.liste_indicative }}</p>
+      <a class="btn btn-vert btn-large" href="{{ lien }}rendez-vous/#demarche={{ code }}"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg>{{ t.services.bouton }}</a>
+    </article>
+    {%- endfor %}
+    <div class="encadre">
+      <h2 style="font-size:1.2rem">{{ t.services.aussi_titre }}</h2>
+      <p style="margin:0">{{ t.services.aussi_texte }}</p>
+    </div>
+  </div>
+</section>
