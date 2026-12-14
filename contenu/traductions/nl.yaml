@@ -66,6 +66,16 @@ accueil:
   promesse2_texte: "Ons team spreekt meerdere talen."
   promesse3_titre: "Vertrouwelijk"
   promesse3_texte: "Uw gegevens blijven tussen u en het team."
+  hero_lieu: "Sint-Joost-ten-Node, Brussel"
+  hero_badge: "Gratis en vertrouwelijk"
+  chiffre1: "jaar begeleiding"
+  chiffre2: "gratis, zonder uitzondering"
+  chiffre3: "talen op deze site"
+  chiffre4: "onthaaldagen per week"
+  partenaires_titre: "Zij steunen ons"
+  partenaires_texte: "Ons werk is mogelijk dankzij de steun van onze publieke partners."
+  photo_alt: "Handen die samenkomen"
+  bureau_alt: "Het kantoor van de vzw in Sint-Joost"
 
 demarches:
   nationalite:
@@ -103,6 +113,8 @@ services:
   bouton: "Afspraak maken voor deze procedure"
   aussi_titre: "Wij bieden ook"
   aussi_texte: "Infosessies, burgerschapsopleidingen en psychosociale steun."
+  en_savoir_plus: "Meer weten"
+  moins: "Minder tonen"
 
 rdv:
   titre: "Afspraak maken"

@@ -16,7 +16,7 @@ eleventyComputed:
     <h2>{{ t.qui.vision_titre }}</h2>
     <p>{{ t.qui.vision_texte }}</p>
     <h2>{{ t.qui.axes_titre }}</h2>
-    <ul class="axes">
+    <ul class="axes reveler-groupe">
       {%- set icos = ["nationalite", "groupe", "livre", "main"] %}
       {%- for i in [1, 2, 3, 4] %}
       <li class="carte"><span class="carte-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ icos[i - 1] }}"/></svg></span><span><h3>{{ t.qui["axe" + i + "_titre"] }}</h3><p>{{ t.qui["axe" + i + "_texte"] }}</p></span></li>
@@ -30,3 +30,5 @@ eleventyComputed:
     <p>{{ t.qui.rapports_texte | marquer | safe }}</p>
   </div>
 </section>
+
+{% include "partenaires.njk" %}

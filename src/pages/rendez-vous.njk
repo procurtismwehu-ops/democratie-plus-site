@@ -66,7 +66,7 @@ eleventyComputed:
           <p><a class="btn btn-noir" href="tel:{{ config.asbl.telephones[0].lien }}"><svg class="ico" aria-hidden="true"><use href="#i-telephone"/></svg>{{ t.commun.appeler }} <span dir="ltr">{{ config.asbl.telephones[0].affiche }}</span></a></p>
           <p style="margin:0">{{ r.urgent_continuer }}</p></div>
       </div>
-      <div class="actions-ecran"><button type="button" class="btn btn-vert btn-large" data-suivant>{{ t.commun.suivant }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></button></div>
+      <div class="actions-ecran"><button type="button" class="btn btn-principal btn-large" data-suivant>{{ t.commun.suivant }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></button></div>
     </div>
   </section>
 
@@ -108,7 +108,7 @@ eleventyComputed:
           <option value="autre">{{ r.langue_autre }}</option>
         </select>
       </div>
-      <div class="actions-ecran"><button type="submit" class="btn btn-vert btn-large">{{ t.commun.suivant }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></button></div>
+      <div class="actions-ecran"><button type="submit" class="btn btn-principal btn-large">{{ t.commun.suivant }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></button></div>
     </form>
     <p class="mention-jamais"><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg><span>{{ r.jamais }}</span></p>
   </section>
@@ -129,7 +129,7 @@ eleventyComputed:
     <label class="case"><input type="checkbox" data-consent aria-describedby="err-consent"> <span>{{ r.consent_label }} <a href="/{{ L.code }}/donnees/" target="_blank">{{ r.consent_lien }}</a></span></label>
     <p class="erreur" id="err-consent" aria-live="polite"></p>
     <p class="erreur" data-erreur-envoi aria-live="assertive"></p>
-    <div class="actions-ecran"><button type="button" class="btn btn-vert btn-large" data-confirmer><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>{{ r.confirmer }}</button></div>
+    <div class="actions-ecran"><button type="button" class="btn btn-principal btn-large" data-confirmer><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>{{ r.confirmer }}</button></div>
     <p class="mention-jamais"><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg><span>{{ r.jamais }}</span></p>
   </section>
 

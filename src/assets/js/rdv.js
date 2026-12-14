@@ -229,7 +229,7 @@ function confirmation({ numero, jeton, expire_le, urgent }) {
     <div class="bloc-depot">
       <h2>${esc(T.conf_depot)}</h2>
       <p>${esc(T.conf_depot_texte)}</p>
-      <a class="btn btn-vert btn-large" href="${esc(lienDepot)}">${ico("envoi")}${esc(T.conf_depot)}</a>
+      <a class="btn btn-principal btn-large" href="${esc(lienDepot)}">${ico("envoi")}${esc(T.conf_depot)}</a>
       <p class="rappel">${ico("info")}<span>${esc(T.conf_garder)}</span></p>
       <p class="rappel" style="margin-top:.8rem;margin-bottom:.4rem">${esc(remplir(T.conf_lien_note, { jours }))}</p>
       <div class="lien-perso">

@@ -18,28 +18,38 @@ eleventyComputed:
     </ul>
   </div>
 </div>
-<section>
+<section class="section-services">
   <div class="etroit">
+    <div class="accordeon">
     {%- for code, d in t.demarches %}
-    <article class="fiche" id="{{ code }}">
-      <div class="fiche-tete">
+    <article class="service reveler" id="{{ code }}">
+      <div class="service-tete">
         <span class="carte-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ icones[code] }}"/></svg></span>
-        <h2>{{ d.titre }}</h2>
+        <div>
+          <h2>{{ d.titre }}</h2>
+          <p class="service-court">{{ d.court }}</p>
+        </div>
       </div>
-      <h3>{{ t.services.ce_que_fait }}</h3>
-      <p>{{ d.quoi }}</p>
-      <h3>{{ t.services.pour_qui }}</h3>
-      <p>{{ d.pour_qui }}</p>
-      <h3>{{ t.services.documents }}</h3>
-      <ul class="liste-docs">
-        {%- for doc in config.documents.communs %}<li><svg class="ico" aria-hidden="true"><use href="#i-fichier"/></svg><span>{{ doc[L.code] or doc.fr }}</span></li>{% endfor %}
-        {%- for doc in config.documents.demarches[code] %}<li><svg class="ico" aria-hidden="true"><use href="#i-fichier"/></svg><span>{{ doc[L.code] or doc.fr }}</span></li>{% endfor %}
-      </ul>
-      <p class="note-indicative"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>{{ t.commun.liste_indicative }}</p>
-      <a class="btn btn-vert btn-large" href="{{ lien }}rendez-vous/#demarche={{ code }}"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg>{{ t.services.bouton }}</a>
+      <details name="services" class="service-details">
+        <summary><span class="ouvrir">{{ t.services.en_savoir_plus }}</span><span class="fermer">{{ t.services.moins }}</span><svg class="ico chevron" aria-hidden="true"><use href="#i-fleche"/></svg></summary>
+        <div class="service-corps">
+          <h3>{{ t.services.ce_que_fait }}</h3>
+          <p>{{ d.quoi }}</p>
+          <h3>{{ t.services.pour_qui }}</h3>
+          <p>{{ d.pour_qui }}</p>
+          <h3>{{ t.services.documents }}</h3>
+          <ul class="liste-docs">
+            {%- for doc in config.documents.communs %}<li><svg class="ico" aria-hidden="true"><use href="#i-fichier"/></svg><span>{{ doc[L.code] or doc.fr }}</span></li>{% endfor %}
+            {%- for doc in config.documents.demarches[code] %}<li><svg class="ico" aria-hidden="true"><use href="#i-fichier"/></svg><span>{{ doc[L.code] or doc.fr }}</span></li>{% endfor %}
+          </ul>
+          <p class="note-indicative"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>{{ t.commun.liste_indicative }}</p>
+          <a class="btn btn-principal btn-large" href="{{ lien }}rendez-vous/#demarche={{ code }}"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg>{{ t.services.bouton }}</a>
+        </div>
+      </details>
     </article>
     {%- endfor %}
-    <div class="encadre">
+    </div>
+    <div class="encadre reveler">
       <h2 style="font-size:1.2rem">{{ t.services.aussi_titre }}</h2>
       <p style="margin:0">{{ t.services.aussi_texte }}</p>
     </div>

@@ -8,15 +8,24 @@ slug: ""
 {%- set t = T[L.code] -%}
 {%- set lien = "/" + L.code + "/" -%}
 <section class="hero">
+  <div class="hero-fond" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="conteneur hero-grille">
-    <div>
+    <div class="hero-texte">
+      <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-lieu"/></svg>{{ t.accueil.hero_lieu }}</p>
       <h1>{{ t.accueil.hero_titre }}</h1>
       <p class="hero-sous">{{ t.accueil.hero_texte }}</p>
     </div>
-    <div class="hero-illu">{% include "illu-accueil.njk" %}</div>
+    <figure class="hero-visuel">
+      <div class="hero-photo"><img src="/assets/img/photos/unsplash-mains.jpg" alt="{{ t.accueil.photo_alt }}" width="900" height="1100" fetchpriority="high"></div>
+      <div class="bulle-bonjour" aria-hidden="true">
+        <span class="bulle-ico"><svg class="ico"><use href="#i-bulles"/></svg></span>
+        <span class="mots">{% for m in [["fr","ltr","Bonjour"],["nl","ltr","Goeiedag"],["en","ltr","Hello"],["ar","rtl","مرحبا"],["tr","ltr","Merhaba"],["es","ltr","Hola"],["pt","ltr","Olá"]] %}<span lang="{{ m[0] }}" dir="{{ m[1] }}">{{ m[2] }}</span>{% endfor %}</span>
+      </div>
+      <div class="pastille"><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg>{{ t.accueil.hero_badge }}</div>
+    </figure>
   </div>
   <div class="conteneur">
-    <div class="actions">
+    <div class="actions reveler-groupe">
       <a class="action principale" href="{{ lien }}rendez-vous/">
         <span class="action-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg></span>
         <span><strong>{{ t.accueil.action_rdv_titre }}</strong><span class="txt">{{ t.accueil.action_rdv_texte }}</span></span>
@@ -33,7 +42,7 @@ slug: ""
         <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg>
       </a>
     </div>
-    <ul class="promesses">
+    <ul class="promesses reveler-groupe">
       <li><svg class="ico" aria-hidden="true"><use href="#i-cadeau"/></svg><span><strong>{{ t.accueil.promesse1_titre }}</strong><span>{{ t.accueil.promesse1_texte }}</span></span></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-bulles"/></svg><span><strong>{{ t.accueil.promesse2_titre }}</strong><span>{{ t.accueil.promesse2_texte }}</span></span></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg><span><strong>{{ t.accueil.promesse3_titre }}</strong><span>{{ t.accueil.promesse3_texte }}</span></span></li>
@@ -41,10 +50,19 @@ slug: ""
   </div>
 </section>
 
+<section class="chiffres-bande" aria-label="Démocratie Plus">
+  <ul class="conteneur chiffres reveler-groupe">
+    <li><strong><span data-compteur="30">30</span>+</strong><span>{{ t.accueil.chiffre1 }}</span></li>
+    <li><strong><span data-compteur="100">100</span>&nbsp;%</strong><span>{{ t.accueil.chiffre2 }}</span></li>
+    <li><strong><span data-compteur="{{ config.langues.length }}">{{ config.langues.length }}</span></strong><span>{{ t.accueil.chiffre3 }}</span></li>
+    <li><strong><span data-compteur="5">5</span></strong><span>{{ t.accueil.chiffre4 }}</span></li>
+  </ul>
+</section>
+
 <section class="fond-doux">
   <div class="conteneur">
-    <h2>{{ t.accueil.services_titre }}</h2>
-    <ul class="cartes">
+    <h2 class="reveler">{{ t.accueil.services_titre }}</h2>
+    <ul class="cartes reveler-groupe">
       {%- for code, d in t.demarches %}
       <li><a class="carte" href="{{ lien }}services/#{{ code }}">
         <span class="carte-ico"><svg class="ico" aria-hidden="true"><use href="#i-{{ icones[code] }}"/></svg></span>
@@ -58,16 +76,19 @@ slug: ""
 
 <section>
   <div class="conteneur bloc-asbl">
-    <div>
+    <figure class="photo-bureau reveler"><img src="/assets/img/photos/home-section-1.jpeg" alt="{{ t.accueil.bureau_alt }}" width="800" height="600" loading="lazy"></figure>
+    <div class="reveler">
       <h2>{{ t.accueil.asbl_titre }}</h2>
       <p>{{ t.accueil.asbl_texte }}</p>
+      <div class="encadre horaires-mini">
+        <h3><svg class="ico" aria-hidden="true"><use href="#i-horloge"/></svg>{{ t.commun.horaires }}</h3>
+        <p><strong>{{ t.commun.sans_rdv }}</strong><br>{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sans_rendez_vous.debut | heure(L.code), fin: config.horaires.sans_rendez_vous.fin | heure(L.code)}) }}</p>
+        <p><strong>{{ t.commun.sur_rdv }}</strong><br>{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sur_rendez_vous.debut | heure(L.code), fin: config.horaires.sur_rendez_vous.fin | heure(L.code)}) }}</p>
+        <p style="margin:0"><bdi>{{ config.asbl.adresse_ligne1 }}</bdi>, <bdi>{{ config.asbl.adresse_ligne2 }}</bdi></p>
+      </div>
       <a class="lien-fleche" href="{{ lien }}qui-sommes-nous/">{{ t.accueil.asbl_lien }} <svg class="ico flip" aria-hidden="true"><use href="#i-fleche"/></svg></a>
-    </div>
-    <div class="encadre">
-      <h3>{{ t.commun.horaires }}</h3>
-      <p><strong>{{ t.commun.sans_rdv }}</strong><br>{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sans_rendez_vous.debut | heure(L.code), fin: config.horaires.sans_rendez_vous.fin | heure(L.code)}) }}</p>
-      <p><strong>{{ t.commun.sur_rdv }}</strong><br>{{ t.commun.lun_ven }}, {{ t.commun.de_a | remplir({debut: config.horaires.sur_rendez_vous.debut | heure(L.code), fin: config.horaires.sur_rendez_vous.fin | heure(L.code)}) }}</p>
-      <p style="margin:0"><bdi>{{ config.asbl.adresse_ligne1 }}</bdi>, <bdi>{{ config.asbl.adresse_ligne2 }}</bdi></p>
     </div>
   </div>
 </section>
+
+{% include "partenaires.njk" %}
