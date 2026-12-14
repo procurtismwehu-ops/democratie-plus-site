@@ -64,7 +64,8 @@ export async function creneauxDisponibles(du, au) {
   const sb = await base();
   const { data, error } = await sb.rpc("creneaux_disponibles", { p_du: du, p_au: au });
   if (error) throw versErreur(error);
-  return (data || []).map((x) => x.creneau);
+  // Le site fait foi pour les jours fermés (config.yaml) : on retire ceux que la base proposerait encore
+  return (data || []).map((x) => x.creneau).filter((c) => !jourFerme(jourDe(c)));
 }
 
 // =====================================================================
@@ -141,11 +142,15 @@ const jetonAleatoire = () => {
 // Un « hasard » stable : le même créneau est toujours pris ou libre
 const hasard = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
 
+function jourFerme(jour) {
+  if ((D.jours_fermes || []).includes(jour)) return true;
+  return (D.periodes_fermees || []).some((p) => jour >= p.du && jour <= p.au);
+}
+// Jour (AAAA-MM-JJ) à Bruxelles d'un instant ISO
+const jourDe = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+
 const demo = {
-  ferme(jour) {
-    if (D.jours_fermes.includes(jour)) return true;
-    return (D.periodes_fermees || []).some((p) => jour >= p.du && jour <= p.au);
-  },
+  ferme(jour) { return jourFerme(jour); },
   creneaux(du, au) {
     const st = lire();
     const debut = new Date(du + "T00:00:00Z"), fin = new Date(au + "T00:00:00Z");
