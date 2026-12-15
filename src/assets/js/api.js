@@ -15,7 +15,7 @@
 import { D, bruxellesVersUTC, jourBruxelles } from "./outils.js";
 
 const DEMO = D.mode_demo;
-const CODES_ERREUR = ["CRENEAU_INDISPONIBLE", "TROP_DE_RDV", "CONSENTEMENT_REQUIS", "LIEN_INVALIDE_OU_EXPIRE", "FICHIER_INTROUVABLE", "TROP_DE_DOCUMENTS", "CHEMIN_INVALIDE", "REPONSES_INVALIDES", "REPONSES_TROP_LONGUES"];
+const CODES_ERREUR = ["CRENEAU_INDISPONIBLE", "TROP_DE_RDV", "CONSENTEMENT_REQUIS", "LIEN_INVALIDE_OU_EXPIRE", "FICHIER_INTROUVABLE", "TROP_DE_DOCUMENTS", "CHEMIN_INVALIDE"];
 
 /** Erreur avec un code connu (ou "INCONNUE") */
 export class ErreurApi extends Error {
@@ -129,45 +129,6 @@ export async function deposerDocument(jeton, type, fichier) {
 }
 
 // =====================================================================
-// 5. Questionnaire envoyé par l'équipe : lien …/questions/#jeton
-//    { prenom, langue, questions:[{fr, traduit}], reponses, repondu_le, expire_le, fichiers } ou null
-// =====================================================================
-export async function infoFormulaire(jeton) {
-  if (!jeton) return null;
-  if (DEMO) { await pause(300); return demo.infoForm(jeton); }
-  const sb = await base();
-  const { data, error } = await sb.rpc("info_formulaire", { p_jeton: jeton });
-  if (error) return null;
-  const ligne = Array.isArray(data) ? data[0] : data;
-  return ligne || null;
-}
-
-/** Enregistre les réponses (une chaîne par question, dans l'ordre) */
-export async function repondreFormulaire(jeton, reponses) {
-  if (DEMO) { await pause(600); return demo.repondre(jeton, reponses); }
-  const sb = await base();
-  const { data, error } = await sb.rpc("repondre_formulaire", { p_jeton: jeton, p_reponses: reponses });
-  if (error) throw versErreur(error);
-  return data;
-}
-
-/** Ajoute une photo ou un document au questionnaire */
-export async function deposerFichierFormulaire(jeton, fichier) {
-  const ext = EXTENSIONS[fichier.type];
-  if (!ext) throw new ErreurApi("FORMAT");
-  if (DEMO) { await pause(500 + Math.min(2500, fichier.size / 800)); return demo.fichierForm(jeton, fichier); }
-  const sb = await base();
-  const chemin = `${jeton}/${crypto.randomUUID()}.${ext}`; // le 1er dossier DOIT être le jeton
-  const envoi = await sb.storage.from("questionnaires").upload(chemin, fichier, { contentType: fichier.type, upsert: false });
-  if (envoi.error) throw versErreur(envoi.error);
-  const { data, error } = await sb.rpc("enregistrer_fichier_formulaire", {
-    p_jeton: jeton, p_chemin: chemin, p_nom: fichier.name, p_taille: fichier.size, p_mime: fichier.type,
-  });
-  if (error) throw versErreur(error);
-  return data;
-}
-
-// =====================================================================
 // Simulation locale (mode démonstration)
 // =====================================================================
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -253,44 +214,5 @@ const demo = {
     d.documents.push({ id, type, nom: fichier.name, depose_le: new Date().toISOString() }); // le fichier lui-même n'est PAS gardé
     ecrire(st);
     return id;
-  },
-  // --- Questionnaires fictifs -------------------------------------------
-  infoForm(jeton) {
-    const st = lire();
-    st.formulaires ||= {};
-    const exemples = {
-      "demo-questions-Hn4Qw8LzR2vT6kYp9XbM3c": { prenom: "Amina", langue: "en", jours: 20, questions: [
-        { fr: "Depuis quand vivez-vous en Belgique ?", traduit: "Since when have you been living in Belgium?" },
-        { fr: "Avez-vous déjà introduit une demande de séjour ? Si oui, laquelle et quand ?", traduit: "Have you already applied for a residence permit? If so, which one and when?" },
-        { fr: "Avez-vous un travail ou une promesse d'embauche ?", traduit: "Do you have a job or a job offer?" },
-        { fr: "Vos enfants vont-ils à l'école en Belgique ?", traduit: "Do your children go to school in Belgium?" },
-      ] },
-      "demo-questions-expire-Vb7Kd2Mq9Lx4Rt8Wn1Pz": { prenom: "Test", langue: "fr", jours: -1, questions: [] },
-    };
-    if (exemples[jeton] && !st.formulaires[jeton]) {
-      const e = exemples[jeton];
-      st.formulaires[jeton] = { prenom: e.prenom, langue: e.langue, questions: e.questions, reponses: null, repondu_le: null, expire_le: new Date(Date.now() + e.jours * 864e5).toISOString(), fichiers: [] };
-      ecrire(st);
-    }
-    const f = st.formulaires[jeton];
-    if (!f || new Date(f.expire_le) < new Date()) return null;
-    return { ...f };
-  },
-  repondre(jeton, reponses) {
-    const st = lire();
-    const f = st.formulaires?.[jeton];
-    if (!f || new Date(f.expire_le) < new Date()) throw new ErreurApi("LIEN_INVALIDE_OU_EXPIRE");
-    f.reponses = reponses; f.repondu_le = new Date().toISOString();
-    ecrire(st);
-    return f.repondu_le;
-  },
-  fichierForm(jeton, fichier) {
-    const st = lire();
-    const f = st.formulaires?.[jeton];
-    if (!f || new Date(f.expire_le) < new Date()) throw new ErreurApi("LIEN_INVALIDE_OU_EXPIRE");
-    if (f.fichiers.length >= D.questions.max_fichiers) throw new ErreurApi("TROP_DE_DOCUMENTS");
-    f.fichiers.push({ nom: fichier.name, depose_le: new Date().toISOString() }); // le fichier lui-même n'est PAS gardé
-    ecrire(st);
-    return crypto.randomUUID();
   },
 };

@@ -129,7 +129,7 @@
 <nav class="barre-mobile" aria-label="{{ t.commun.appeler }}, {{ t.commun.itineraire }}">
   <a href="tel:{{ tel1.lien }}"><svg class="ico" aria-hidden="true"><use href="#i-telephone"/></svg><span>{{ t.commun.appeler }}</span></a>
   <a href="{{ itineraire }}" rel="noopener" target="_blank"><svg class="ico" aria-hidden="true"><use href="#i-itineraire"/></svg><span>{{ t.commun.itineraire }}</span></a>
-  {% if page_id != 'rdv' and page_id != 'questions' %}<a href="{{ lien }}rendez-vous/" class="principal"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg><span>{{ t.nav.rdv }}</span></a>{% endif %}
+  {% if page_id != 'rdv' %}<a href="{{ lien }}rendez-vous/" class="principal"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg><span>{{ t.nav.rdv }}</span></a>{% endif %}
 </nav>
 
 <script type="module" src="/assets/js/site.js"></script>

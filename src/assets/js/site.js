@@ -13,7 +13,7 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("a[data-langue]");
   if (!a || e.defaultPrevented) return;
   try { localStorage.setItem("dp_langue", a.dataset.langue); sessionStorage.setItem("dp_langue_choisie", "1"); } catch (x) {}
-  if (location.hash && /\/(depot|rendez-vous|questions)\/?$/.test(a.pathname)) {
+  if (location.hash && /\/(depot|rendez-vous)\/?$/.test(a.pathname)) {
     e.preventDefault();
     location.href = a.href.split("#")[0] + location.hash;
   }
