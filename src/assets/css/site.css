@@ -583,22 +583,3 @@ a.carte:hover .carte-ico { background: var(--mauve-fonce); color: #fff; transfor
 .pied-titre { font-family: var(--police); font-weight: 600; font-size: .9rem; }
 @media (max-width: 959px) { .hero-photo { aspect-ratio: 4 / 3.4; } .hero-visuel { max-width: 380px; } }
 
-/* =====================================================================
-   PAGE « QUESTIONS » (questions envoyées par l'équipe)
-   ===================================================================== */
-.liste-questions { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; }
-.question-num { margin: 0 0 .35rem; font-size: .9rem; font-weight: 600; color: var(--mauve-fonce); }
-.question-tete { display: flex; gap: .6rem; align-items: flex-start; justify-content: space-between; }
-.question-texte { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
-.question-texte:lang(ar) { font-family: "Noto Sans Arabic", system-ui, sans-serif; font-size: 1.35rem; line-height: 1.7; }
-.lien-fr { margin: .4rem 0 0; padding: .3rem 0; min-height: 40px; border: 0; background: none; font: inherit; font-size: .95rem; color: var(--mauve-fonce); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-.question-fr { margin: .3rem 0 0; padding: .7rem .9rem; border-radius: 12px; background: var(--doux); color: var(--encre-2); font-size: .98rem; }
-.question-carte textarea { display: block; width: 100%; min-height: 120px; margin-top: .9rem; padding: .85rem 1rem; border-radius: 14px; border: 2px solid #8f87a0; background: #fff; font: inherit; font-size: 1.15rem; line-height: 1.5; color: var(--encre); resize: vertical; }
-.question-carte textarea:focus { border-color: var(--mauve-fonce); outline: 3px solid var(--lilas-2); outline-offset: 1px; }
-.question-carte textarea::placeholder { color: #8a8398; }
-.bloc-fichiers { margin-bottom: 1rem; }
-.bloc-fichiers h2 { font-size: 1.3rem; margin-bottom: .3rem; }
-.bloc-fichiers .apercus { list-style: none; padding: 0; }
-.btn-geant { min-height: 64px; font-size: 1.2rem; }
-.envoi-final .erreur { margin: 0 0 .8rem; }
-.confirmation .gros-ok { display: inline-grid; }
