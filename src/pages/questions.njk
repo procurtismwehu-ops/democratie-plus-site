@@ -1,0 +1,79 @@
+---
+pagination: { data: config.langues, size: 1, alias: L }
+permalink: "/{{ L.code }}/questions/"
+layout: base.njk
+page_id: questions
+slug: "questions/"
+parcours: true
+eleventyComputed:
+  titre: "{{ T[L.code].questions.titre }}"
+---
+{#- Questions envoyées par l'équipe : lien personnel …/questions/#jeton -#}
+{%- set t = T[L.code] -%}
+{%- set q = t.questions -%}
+<div class="parcours-in" id="questions">
+  <noscript><p class="ecran">JavaScript…</p></noscript>
+  <div class="ecran" data-etat="chargement"><p class="chargement">{{ q.charge }}</p></div>
+
+  <div class="ecran message-etat" data-etat="sans-lien" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg>
+    <h1>{{ q.sans_lien_titre }}</h1>
+    <p>{{ q.sans_lien_texte }}</p>
+    <p><a class="btn btn-noir btn-large" href="tel:{{ config.asbl.telephones[0].lien }}"><svg class="ico" aria-hidden="true"><use href="#i-telephone"/></svg>{{ t.commun.appeler }} <span dir="ltr">{{ config.asbl.telephones[0].affiche }}</span></a></p>
+    {%- if config.mode_demo %}
+    <div class="encadre" style="text-align:start;background:var(--demo)">
+      <h2 style="font-size:1.1rem">{{ q.demo_titre }}</h2>
+      <p>{{ q.demo_texte }}</p>
+      <ul class="liens-demo">
+        <li><a href="/{{ L.code }}/questions/#demo-questions-Hn4Qw8LzR2vT6kYp9XbM3c">Amina Test · English</a></li>
+        <li><a href="/{{ L.code }}/questions/#demo-questions-expire-Vb7Kd2Mq9Lx4Rt8Wn1Pz">{{ q.expire_titre }}</a></li>
+      </ul>
+    </div>
+    {%- endif %}
+  </div>
+
+  <div class="ecran message-etat" data-etat="expire" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-horloge"/></svg>
+    <h1>{{ q.expire_titre }}</h1>
+    <p>{{ q.expire_texte }}</p>
+    <p><a class="btn btn-noir btn-large" href="tel:{{ config.asbl.telephones[0].lien }}"><svg class="ico" aria-hidden="true"><use href="#i-telephone"/></svg>{{ t.commun.appeler }} <span dir="ltr">{{ config.asbl.telephones[0].affiche }}</span></a></p>
+  </div>
+
+  <form data-etat="formulaire" hidden novalidate>
+    <div class="ecran">
+      <h1 style="font-size:clamp(1.5rem,5.5vw,2rem)" data-bonjour></h1>
+      <p class="aide">{{ q.intro }}</p>
+      <p class="rappel" data-deja hidden></p>
+      <p class="rappel" data-validite></p>
+    </div>
+
+    <ol class="liste-questions" data-questions></ol>
+
+    <div class="ecran bloc-fichiers">
+      <h2>{{ q.fichiers_titre }}</h2>
+      <p class="aide">{{ q.fichiers_texte }}</p>
+      <div class="doc-boutons">
+        <label class="btn btn-noir"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg><span>{{ q.photo }}</span>
+          <input type="file" accept="image/*" capture="environment" data-entree></label>
+        <label class="btn btn-contour"><svg class="ico" aria-hidden="true"><use href="#i-fichier"/></svg><span>{{ q.fichier }}</span>
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,application/pdf" multiple data-entree></label>
+      </div>
+      <p class="erreur" data-erreur-fichier aria-live="polite"></p>
+      <ul class="apercus" data-fichiers aria-live="polite"></ul>
+    </div>
+
+    <div class="ecran envoi-final">
+      <p class="erreur" data-erreur aria-live="assertive"></p>
+      <button type="submit" class="btn btn-principal btn-large btn-geant" data-envoyer><svg class="ico" aria-hidden="true"><use href="#i-envoi"/></svg><span>{{ q.envoyer }}</span></button>
+    </div>
+  </form>
+
+  <div class="ecran message-etat confirmation" data-etat="merci" tabindex="-1" hidden>
+    <span class="gros-ok"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg></span>
+    <h1>{{ q.merci_titre }}</h1>
+    <p>{{ q.merci_texte }}</p>
+    <p><button type="button" class="btn btn-contour" data-modifier>{{ q.modifier }}</button></p>
+  </div>
+</div>
+{% include "donnees-js.njk" %}
+<script type="module" src="/assets/js/questions.js"></script>

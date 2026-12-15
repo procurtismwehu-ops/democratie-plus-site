@@ -4,7 +4,7 @@
 // il n'apparaît donc jamais dans les journaux des serveurs).
 // Les photos sont réduites dans le téléphone avant l'envoi.
 // =====================================================================
-import { D, remplir, esc, ico, dateCourte, lienPage } from "./outils.js";
+import { D, remplir, esc, ico, dateCourte, lienPage, preparer } from "./outils.js";
 import { infoDepot, deposerDocument } from "./api.js";
 
 const T = D.t.depot;
@@ -12,9 +12,6 @@ const racine = document.getElementById("depot");
 const $ = (s, el = racine) => el.querySelector(s);
 const etat = (nom) => racine.querySelectorAll("[data-etat]").forEach((e) => (e.hidden = e.dataset.etat !== nom));
 
-const MIMES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif", pdf: "application/pdf" };
-const ACCEPTES = new Set(Object.values(MIMES));
-const MAX = D.depot.taille_max_mo * 1024 * 1024;
 
 let jeton = location.hash.slice(1);
 let dossier = null;
@@ -135,31 +132,6 @@ function afficherApercu(ligne, carte, fichier) {
       if (err.code === "LIEN_INVALIDE_OU_EXPIRE") etat("expire");
     }
   };
-}
-
-/** Vérifie le format et réduit les photos (connexions lentes, forfaits limités) */
-async function preparer(f) {
-  const ext = (f.name.split(".").pop() || "").toLowerCase();
-  let type = ACCEPTES.has(f.type) ? f.type : MIMES[ext];
-  if (!type) throw new Error("FORMAT");
-  let resultat = f.type === type ? f : new File([f], f.name, { type });
-  if (type.startsWith("image/")) {
-    try {
-      const img = await createImageBitmap(f);
-      const max = D.depot.photo_largeur_max_px;
-      const r = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      img.close?.();
-      const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", D.depot.photo_qualite));
-      if (blob && (blob.size < f.size || type === "image/heic" || type === "image/heif" || r < 1)) {
-        resultat = new File([blob], f.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
-      }
-    } catch { /* format que le navigateur ne sait pas lire (HEIC hors Safari) : envoyé tel quel */ }
-  }
-  if (resultat.size > MAX) throw new Error("TROP_GROS");
-  return resultat;
 }
 
 // ---------------------------------------------------------------------

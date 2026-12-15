@@ -73,3 +73,33 @@ export const stopEcoute = () => { if ("speechSynthesis" in window) speechSynthes
 
 /** Lien vers une page du site dans une langue donnée */
 export const lienPage = (page, langue = D.langue) => `${location.origin}${D.racine}${langue}/${page}/`;
+
+// --- Fichiers : vérification du format et réduction des photos ----------
+const MIMES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif", pdf: "application/pdf" };
+const ACCEPTES = new Set(Object.values(MIMES));
+const MAX = D.depot.taille_max_mo * 1024 * 1024;
+/** Vérifie le format et réduit les photos (connexions lentes, forfaits limités) */
+export async function preparer(f) {
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  let type = ACCEPTES.has(f.type) ? f.type : MIMES[ext];
+  if (!type) throw new Error("FORMAT");
+  let resultat = f.type === type ? f : new File([f], f.name, { type });
+  if (type.startsWith("image/")) {
+    try {
+      const img = await createImageBitmap(f);
+      const max = D.depot.photo_largeur_max_px;
+      const r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      img.close?.();
+      const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", D.depot.photo_qualite));
+      if (blob && (blob.size < f.size || type === "image/heic" || type === "image/heif" || r < 1)) {
+        resultat = new File([blob], f.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+      }
+    } catch { /* format que le navigateur ne sait pas lire (HEIC hors Safari) : envoyé tel quel */ }
+  }
+  if (resultat.size > MAX) throw new Error("TROP_GROS");
+  return resultat;
+}
+

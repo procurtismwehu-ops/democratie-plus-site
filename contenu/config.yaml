@@ -108,6 +108,10 @@ depot:
   formats: [".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".pdf"]
   max_documents: 40              # limite fixée par la base
 
+# --- Questionnaires (page « questions », lien envoyé par l'équipe) --------
+questions:
+  max_fichiers: 20               # limite fixée par la base
+
 # --- Langues ---------------------------------------------------------------
 # Pour ajouter une langue : copier contenu/traductions/fr.yaml sous le
 # nouveau code (ex. tr.yaml), traduire, puis ajouter une ligne ici.
